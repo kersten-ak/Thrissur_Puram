@@ -80,6 +80,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .carousel { pointer-events: none; }
 .scene { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 830px 705px;
   transform: perspective(2400px) rotateX(calc(var(--lift, 0) * -6deg)) translateY(calc(var(--lift, 0) * -12px)); will-change: transform; }
+@media (min-width: 900px) { .scene { transform: perspective(2400px) rotateX(calc(var(--lift, 0) * -6deg)) translateY(calc(var(--lift, 0) * -12px)) scale(0.9); } }
 .persp, .refl { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; }
 .persp { perspective: 3150px; perspective-origin: 830px 420px; }
 .refl { transform-origin: 0 770px; transform: scaleY(-1); opacity: 0.32;
@@ -363,6 +364,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .cust__by i { width: 74px; height: 2px; background: #a3a3ab; margin-right: 0; flex: none; }
 .cust__by b { font-weight: 500; color: #0b0b0f; margin-left: 0; }
 .cust__by em { font-family: var(--font); font-style: normal; letter-spacing: 1.12px; margin-left: 0; }
+.cust { position: relative; overflow: hidden; }
+.cust .z14 { position: relative; z-index: 1; }
+.cust::after { content: 'nexora'; position: absolute; left: 50%; bottom: -0.34em; transform: translateX(-50%); z-index: 0; pointer-events: none; white-space: nowrap;
+  font-weight: 700; font-size: clamp(160px, 31vw, 520px); letter-spacing: -0.04em; line-height: 1; color: transparent; -webkit-text-stroke: 2px rgba(11, 11, 15, 0.08); }
 .cust .foot { padding-top: 40px; }
 .foot { text-align: center; font-size: 14px; color: #9a9aa2; padding: 0 0 48px; }
 
