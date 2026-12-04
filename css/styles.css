@@ -516,3 +516,16 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .bob { animation: none; }
   .js-reveal [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---- alignment fixes (desktop) ---- */
+@media (min-width: 900px) {
+  .ui { transform: none; left: calc(720px - 50vw / var(--hs)); width: calc(100vw / var(--hs)); }
+  .txt { left: calc(30px / var(--hs)); }
+  .catnav { left: calc(30px / var(--hs)); }
+  .scroll-cue { right: calc(30px / var(--hs)); bottom: 12px; }
+}
+.spot__intro { z-index: 3; }
+.spot__intro h2 { font-size: 64px; line-height: 70px; white-space: nowrap; }
+.spot__lead { width: 400px; font-size: 22px; }
+.spot__hint { width: 400px; }
+.spot__intro { width: 430px; }
