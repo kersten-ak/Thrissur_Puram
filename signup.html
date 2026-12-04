@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | Nexora</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <header class="auth-header">
+    <a class="brand-logo" href="index.html" aria-label="nexora home"><span class="logo__box">N</span><span class="logo__word">nexora</span></a>
+    <a class="back" href="index.html">&larr; Back to store</a>
+  </header>
+  <main class="auth">
+    <section class="panel">
+      <div class="eyebrow pre-success">CREATE ACCOUNT</div>
+      <h1 class="pre-success">Join <em>nexora.</em></h1>
+      <p class="lead pre-success">Create an account for faster checkout, order tracking and member-only launches.</p>
+      <form id="authForm" data-mode="signup" novalidate>
+        <div class="field"><label for="name">Full name</label>
+          <div class="control"><input id="name" name="name" type="text" placeholder="Your full name" autocomplete="name"></div>
+          <p class="error" role="alert"></p></div>
+        <div class="field"><label for="email">Email</label>
+          <div class="control"><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email"></div>
+          <p class="error" role="alert"></p></div>
+        <div class="field"><label for="phone">Phone</label>
+          <div class="control"><span class="prefix">+91</span><input id="phone" name="phone" type="tel" placeholder="98765 43210" autocomplete="tel-national" inputmode="numeric" maxlength="12"></div>
+          <p class="error" role="alert"></p></div>
+        <div class="field"><label for="password">Password</label>
+          <div class="control has-toggle"><input id="password" name="password" type="password" placeholder="Create a password" autocomplete="new-password"><button class="toggle" type="button" data-target="password" aria-label="Show or hide password">Show</button></div>
+          <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="meter-label" id="meterLabel">Use 8+ characters with upper &amp; lower case, numbers and a symbol</div>
+          <p class="error" role="alert"></p></div>
+        <div class="field"><label for="confirm">Confirm password</label>
+          <div class="control has-toggle"><input id="confirm" name="confirm" type="password" placeholder="Re-enter your password" autocomplete="new-password"><button class="toggle" type="button" data-target="confirm" aria-label="Show or hide confirm password">Show</button></div>
+          <p class="error" role="alert"></p></div>
+        <div class="field check-field"><label class="check"><input type="checkbox" name="terms"> <span>I agree to the <a href="#" onclick="return false">Terms</a> and <a href="#" onclick="return false">Privacy Policy</a></span></label>
+          <p class="error" role="alert"></p></div>
+        <button class="btn" type="submit">Create account</button>
+      </form>
+      <div class="divider pre-success">or sign up with</div>
+      <div class="social pre-success"><button type="button" data-provider="Google"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.4z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.7z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3A12 12 0 0 0 1.8 7.1l3.8 3C6.5 6.8 9 4.8 12 4.8z"/></svg> Google</button><button type="button" data-provider="Apple"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.900-1.500-.15-2.900.9-3.7.9-.8 0-1.900-.9-3.2-.9-1.600 0-3.200 1-4 2.400-1.700 3-.4 7.400 1.200 9.800.8 1.200 1.800 2.500 3 2.500 1.200 0 1.700-.8 3.200-.8s1.900.8 3.200.8c1.300 0 2.200-1.200 3-2.400a10 10 0 0 0 1.400-2.800c0 0-2.700-1-2.700-4zM14 5.500c.7-.8 1.100-2 1-3.100-1 0-2.200.7-2.900 1.500-.6.700-1.200 1.900-1 3 1.100.1 2.200-.6 2.900-1.400z"/></svg> Apple</button></div>
+      <div class="success" id="success"><div class="tick">&#10003;</div><h2 tabindex="-1">Account <em>created.</em></h2><p>Welcome to nexora.</p><a class="btn" href="index.html">Start shopping</a></div>
+      <p class="alt pre-success">Already have an account? <a href="signin.html">Sign in</a></p>
+    </section>
+    <aside class="visual" aria-hidden="true">
+      <div class="card3d back"></div>
+      <div class="card3d"><span class="logo__box">N</span><div><b>Flagship<br>electronics,<br><em>hand-picked.</em></b><span>Genuine &middot; sealed &middot; shipped in 24h</span></div></div>
+    </aside>
+  </main>
+  <script src="js/auth.js"></script>
+</body>
+</html>
