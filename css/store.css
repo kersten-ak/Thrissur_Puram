@@ -1,6 +1,6 @@
 :root {
   --purple: #9464D9;
-  --purple-dark: #7a4cc0;
+  --purple-dark: #9464D9;
   --purple-soft: #f3ecfc;
   --ink: #25212d;
   --muted: #88828f;
@@ -323,7 +323,7 @@ a {
 }
 
 .mega-feature-copy small {
-  color: #e2d5ff;
+  color: #9464D9;
   font-size: 9px;
 }
 
@@ -359,7 +359,7 @@ a {
   justify-content: space-between;
   gap: 45px;
   background:
-    radial-gradient(ellipse at 75% 50%,rgba(128,84,223,.12),transparent 42%),
+    radial-gradient(ellipse at 75% 50%,rgba(148,100,217,.12),transparent 42%),
     linear-gradient(115deg,#fff 45%,#f7f4fc);
   overflow: hidden;
 }
@@ -460,7 +460,7 @@ a {
   position: absolute;
   width: 350px;
   height: 350px;
-  border: 1px solid rgba(128,84,223,.23);
+  border: 1px solid rgba(148,100,217,.23);
   border-radius: 50%;
 }
 
@@ -544,7 +544,7 @@ a {
 .category-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 28px rgba(35,20,60,.09);
-  border-color: #d8c8f5;
+  border-color: #9464D9;
 }
 
 .category-card > span {
@@ -897,7 +897,7 @@ a {
 .product-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 9px 25px rgba(28,20,45,.08);
-  border-color: #d3c4f3;
+  border-color: #9464D9;
 }
 
 .product-image {
@@ -926,7 +926,7 @@ a {
   padding: 5px 7px;
   border-radius: 4px;
   background: #eee7ff;
-  color: #7040db;
+  color: #9464D9;
   font-size: 7px;
   font-weight: 700;
   letter-spacing: .7px;
@@ -949,7 +949,7 @@ a {
 }
 
 .wishlist-btn.liked {
-  color: #9565ff;
+  color: #9464D9;
 }
 
 .product-info {
@@ -1149,9 +1149,9 @@ a {
 
 .component-tab:hover,
 .component-tab.active {
-  border-color: #cdbaf0;
+  border-color: #9464D9;
   background: #f7f3ff;
-  color: #4f2b9b;
+  color: #9464D9;
 }
 
 .component-tab.active > i {
@@ -1213,8 +1213,8 @@ a {
 }
 
 .component-card:hover {
-  border-color: #bda5eb;
-  box-shadow: 0 5px 18px rgba(80,50,130,.07);
+  border-color: #9464D9;
+  box-shadow: 0 5px 18px rgba(148,100,217,.07);
 }
 
 .component-card.selected {
@@ -1354,15 +1354,15 @@ a {
   position: absolute;
   width: 40px;
   height: 40px;
-  border: 4px solid #a78ae7;
+  border: 4px solid #9464D9;
   border-radius: 50%;
-  box-shadow: 0 0 12px rgba(128,84,223,.6),inset 0 0 10px rgba(128,84,223,.4);
+  box-shadow: 0 0 12px rgba(148,100,217,.6),inset 0 0 10px rgba(148,100,217,.4);
 }
 
 .case-fan i {
   position: absolute;
   inset: 9px;
-  border: 2px solid #d4c3ff;
+  border: 2px solid #9464D9;
   border-radius: 50%;
 }
 
@@ -1398,10 +1398,10 @@ a {
   left: 9px;
   width: 75px;
   height: 23px;
-  border: 1px solid #a78ae7;
+  border: 1px solid #9464D9;
   border-radius: 3px;
-  background: linear-gradient(90deg,#3e394b,#7e61b8);
-  box-shadow: 0 0 12px rgba(128,84,223,.25);
+  background: linear-gradient(90deg,#3e394b,#9464D9);
+  box-shadow: 0 0 12px rgba(148,100,217,.25);
 }
 
 .case-memory {
@@ -1416,8 +1416,8 @@ a {
   width: 6px;
   height: 62px;
   border-radius: 3px;
-  background: linear-gradient(#bda6f2,#7653c1);
-  box-shadow: 0 0 8px rgba(128,84,223,.4);
+  background: linear-gradient(#9464D9,#9464D9);
+  box-shadow: 0 0 8px rgba(148,100,217,.4);
 }
 
 .case-cooler {
@@ -1426,7 +1426,7 @@ a {
   left: 24px;
   width: 27px;
   height: 27px;
-  border: 3px solid #9c82d6;
+  border: 3px solid #9464D9;
   border-radius: 50%;
   background: #25222e;
 }
@@ -1620,7 +1620,7 @@ a {
 
 .coupon-row strong {
   padding: 9px 12px;
-  border: 1px dashed #b9a1e9;
+  border: 1px dashed #9464D9;
   border-radius: 5px;
   color: var(--purple-dark);
   font-size: 11px;
@@ -1750,7 +1750,7 @@ a {
 
 .contact-list i {
   width: 13px;
-  color: #c4b2ed;
+  color: #9464D9;
 }
 
 .social-links {
@@ -1809,7 +1809,7 @@ a {
 }
 
 .footer-bottom span {
-  color: #b99aef;
+  color: #9464D9;
 }
 
 /* WISHLIST */
