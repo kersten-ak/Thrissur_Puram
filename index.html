@@ -10,39 +10,61 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <script>
-    /* Layout scale: the design is 1920px wide, so everything is scaled to the viewport width. Set early to avoid a flash. */
     (function () {
-      var r = document.documentElement, w = r.clientWidth || window.innerWidth;
+      var r = document.documentElement, w = r.clientWidth || window.innerWidth, h = window.innerHeight;
       r.style.setProperty('--s', w >= 900 ? (w / 1920).toFixed(5) : '1');
-      r.style.setProperty('--H', Math.max(1080, Math.round(window.innerHeight / (w / 1920))) + 'px');
+      r.style.setProperty('--s2', w >= 900 ? (w / 1440).toFixed(5) : '1');
+      r.style.setProperty('--hs', Math.min(w / 1440, h / 900).toFixed(5));
     })();
   </script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-  <!-- Fixed scroll progress bar -->
   <div class="progress" id="progress" aria-hidden="true"><div class="progress__fill" id="progressFill"></div></div>
 
+  <!-- ============ HEADER (fixed, hides on scroll down) ============ -->
+  <header class="header" id="header">
+    <a class="brand-logo" href="#top" aria-label="nexora home">
+      <span class="logo__box">N</span><span class="logo__word">nexora</span>
+    </a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="#departments">Shop</a><a href="#edit">New in</a><a href="#spotlight">PC Builder</a><a href="#launch">Offers</a>
+    </nav>
+    <div class="header__right">
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input type="search" placeholder="Search devices, brands" aria-label="Search products" autocomplete="off">
+      </label>
+      <button class="icon-btn" type="button" aria-label="Wishlist">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8.5-5-8.5-11A4.75 4.75 0 0 1 12 6.8a4.75 4.75 0 0 1 8.5 2.7c0 6-8.5 11-8.5 11Z"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Shopping bag">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3 5H4z"/><path d="M4 8.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19V8.5"/><path d="M9 12.5a3 3 0 0 0 6 0"/></svg>
+      </button>
+      <a class="signin" href="#">Sign in</a>
+    </div>
+  </header>
+
   <!-- ============ HERO ============ -->
-  <section class="hero" id="top" aria-label="Featured categories">
+  <section class="hero" id="top" data-theme="dark" aria-label="Featured categories">
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
     <div class="stage" id="stage">
 
-      <div class="mid">
-        <div class="carousel" id="carousel" aria-hidden="true"><div class="scaler"><div class="scene" id="scene">
-          <div class="floor"><div class="floor__lift"></div></div>
-          <div class="refl"><div class="persp"><div class="bob"><div class="tilt" data-tilt><div class="ring" data-ring></div></div></div></div></div>
-          <div class="persp"><div class="bob"><div class="tilt" data-tilt><div class="ring" data-ring></div></div></div></div>
-          <div class="rim"></div>
-        </div></div></div>
-        <div class="fade" aria-hidden="true"></div>
+      <div class="carousel" id="carousel" aria-hidden="true"><div class="scaler"><div class="scene" id="scene">
+        <div class="floor"><div class="floor__lift"></div></div>
+        <div class="refl"><div class="persp"><div class="bob"><div class="tilt" data-tilt><div class="ring" data-ring></div></div></div></div></div>
+        <div class="persp"><div class="bob"><div class="tilt" data-tilt><div class="ring" data-ring></div></div></div></div>
+        <div class="rim"></div>
+      </div></div></div>
+      <div class="fade" aria-hidden="true"></div>
 
-        <p class="hero__label" id="heroLabel">01 — SMARTPHONES</p>
-        <h1 class="hero__headline" id="heroHeadline">Pocket-sized flagship</h1>
+      <div class="txt">
+        <p class="hero__label" id="heroLabel"><span class="lb-num" id="lbNum">01 / 06</span><span class="lb-line"></span><span class="lb-win"><span class="lb-name" id="lbName">SMARTPHONES</span></span></p>
+        <h1 class="hero__headline" id="heroHeadline">Pocket-sized <em>flagship</em></h1>
         <p class="hero__sub" id="heroSub">Flagship cameras, titanium frames, all-day silicon.</p>
-
         <div class="hero__cta" id="heroCta">
           <a class="shop" id="shopBtn" href="#departments">
             <span class="shop__text" id="shopText">Shop Smartphones</span>
@@ -52,31 +74,17 @@
         </div>
       </div>
 
-      <header class="header">
-        <label class="search">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-          <input type="search" placeholder="Search" aria-label="Search products" autocomplete="off">
-        </label>
-        <button class="icon-btn" type="button" aria-label="Wishlist">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8.5-5-8.5-11A4.75 4.75 0 0 1 12 6.8a4.75 4.75 0 0 1 8.5 2.7c0 6-8.5 11-8.5 11Z"/></svg>
-        </button>
-        <button class="icon-btn" type="button" aria-label="Shopping bag">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
-        </button>
-        <a class="signin" href="#">Sign in</a>
-      </header>
-
       <nav class="catnav" id="catnav" aria-label="Categories"></nav>
 
       <div class="scroll-cue" aria-hidden="true">
-        <span class="scroll-cue__line"><i></i></span>
         <span class="scroll-cue__text">SCROLL</span>
+        <span class="scroll-cue__line"><i></i></span>
       </div>
     </div>
   </section>
 
-  <!-- ============ WHY NEXORA (white) ============ -->
-  <section class="white why" id="why">
+  <!-- ============ WHY NEXORA ============ -->
+  <section class="white why" id="why" data-theme="light">
     <div class="zoomwrap">
       <div class="marquees" aria-hidden="true">
         <div class="marquee marquee--1"><div class="marquee__track" data-marquee="0"></div></div>
@@ -99,8 +107,8 @@
     </div>
   </section>
 
-  <!-- ============ DEPARTMENTS (white) ============ -->
-  <section class="white depts" id="departments">
+  <!-- ============ DEPARTMENTS ============ -->
+  <section class="white depts" id="departments" data-theme="light">
     <div class="zoomwrap">
       <div class="depts__head">
         <div class="depts__title">
@@ -109,38 +117,125 @@
         </div>
         <p class="depts__note">Pick a department to see every device we stock in it, with live prices and stock.</p>
       </div>
-
-      <div class="bento" id="bento">
-        <!-- tiles are generated from the category data in js/main.js -->
-      </div>
+      <div class="bento" id="bento"></div>
     </div>
   </section>
 
-  <!-- ============ THE EDIT (white) ============ -->
-  <section class="white edit" id="edit">
+  <!-- ============ THE EDIT ============ -->
+  <section class="white edit" id="edit" data-theme="light">
     <div class="zoomwrap">
-      <div class="edit__head" data-reveal>
+      <div class="edit__head">
         <div class="eyebrow"><i></i><span>THE EDIT</span></div>
-        <h2>What people are actually buying</h2>
+        <h2>What people are <em>actually</em> buying</h2>
       </div>
-
-      <div class="tabs" id="editTabs" role="tablist" aria-label="The Edit" data-reveal>
+      <div class="tabs" id="editTabs" role="tablist" aria-label="The Edit">
         <span class="tabs__pill" id="tabsPill" aria-hidden="true"></span>
         <button class="tabs__btn is-active" role="tab" id="tab-picks" aria-selected="true" aria-controls="editPanel" type="button">Editor's picks</button>
         <button class="tabs__btn" role="tab" id="tab-trending" aria-selected="false" aria-controls="editPanel" tabindex="-1" type="button">Trending</button>
         <button class="tabs__btn" role="tab" id="tab-landed" aria-selected="false" aria-controls="editPanel" tabindex="-1" type="button">Just landed</button>
       </div>
-
-      <div class="edit__panel" id="editPanel" role="tabpanel" aria-labelledby="tab-picks" data-reveal>
-        <p class="edit__empty" id="editEmpty">Nothing here yet — check back after the next drop.</p>
+      <div class="edit__panel" id="editPanel" role="tabpanel" aria-labelledby="tab-picks">
+        <p class="edit__empty">Nothing here yet — check back after the next drop.</p>
       </div>
-
-      <div class="edit__cta" data-reveal>
+      <div class="edit__cta">
         <a class="outline-btn" id="browseAll" href="#departments">
           <span>Browse all devices</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ SPOTLIGHT (black, horizontal scroll) ============ -->
+  <section class="spot" id="spotlight" data-theme="dark" aria-label="The Spotlight">
+    <div class="spot__sticky">
+      <div class="spot__frame" id="spotFrame">
+        <div class="spot__track" id="spotTrack">
+          <div class="spot__intro">
+            <div class="eyebrow"><i></i><span>THE SPOTLIGHT</span></div>
+            <h2>Built to be <em>held</em>.</h2>
+            <p class="spot__lead">The devices our team reaches for first.</p>
+            <p class="spot__hint">Scroll to move through them — each opens with full specs and live stock.</p>
+          </div>
+        </div>
+        <div class="spot__fade" id="spotFade"></div>
+        <div class="spot__prog"><i id="spotProg"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LAUNCH SPECIAL ============ -->
+  <section class="launch" id="launch" data-theme="light">
+    <div class="z14">
+      <div class="banner" data-reveal>
+        <div class="banner__left">
+          <div class="eyebrow"><i></i><span>NEXORA LAUNCH SPECIAL</span></div>
+          <h2 class="banner__big">10% off</h2>
+          <p class="banner__sub">your first device.</p>
+          <p class="banner__text">Get 10% off on your first order. Minimum order ₹5,000.</p>
+          <div class="coupon-row">
+            <button class="coupon" id="coupon" type="button" aria-label="Copy coupon code NEXORA10">
+              <span class="coupon__code" id="couponCode">NEXORA10</span>
+              <span class="coupon__btn" aria-hidden="true">
+                <svg id="icCopy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+                <svg id="icCheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+              </span>
+            </button>
+            <a class="start" href="#departments"><span>Start Shopping</span><b aria-hidden="true">→</b></a>
+          </div>
+        </div>
+        <div class="timer">
+          <p class="timer__eyebrow">OFFER CLOSES IN</p>
+          <div class="timer__row" id="timer" role="timer" aria-live="off">
+            <div class="tile-t"><b id="tD">37</b><span>DAYS</span></div><i>:</i>
+            <div class="tile-t"><b id="tH">00</b><span>HRS</span></div><i>:</i>
+            <div class="tile-t"><b id="tM">00</b><span>MIN</span></div><i>:</i>
+            <div class="tile-t"><b id="tS">00</b><span>SEC</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST + PARTNERS ============ -->
+  <section class="greyz" id="trust" data-theme="light">
+    <div class="z14">
+      <div class="trust" data-reveal>
+        <div class="trust__b"><div class="trust__t"><h3>Sealed &amp; genuine</h3><p>Sourced from the brand, checked against its serial.</p></div>
+          <span class="trust__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.5"/></svg></span></div>
+        <div class="trust__b"><div class="trust__t"><h3>Express by default</h3><p>Dispatched within 24 hours, free over ₹5,000.</p></div>
+          <span class="trust__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></svg></span></div>
+        <div class="trust__b"><div class="trust__t"><h3>7-day replacement</h3><p>Not right? Swap it within a week, no fuss.</p></div>
+          <span class="trust__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></svg></span></div>
+        <div class="trust__b"><div class="trust__t"><h3>Humans on call</h3><p>Real people on chat and phone, every day.</p></div>
+          <span class="trust__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.6"/><rect x="17" y="13" width="4" height="6" rx="1.6"/><path d="M19 19c0 1.5-1.5 2.5-4 2.5"/></svg></span></div>
+      </div>
+
+      <div class="partners" id="partners" data-reveal>
+        <div class="partners__head">
+          <div class="eyebrow"><i></i><span>AUTHORIZED PARTNERS</span></div>
+          <p id="partnersHint">Tap a brand to filter the catalogue.</p>
+        </div>
+        <div class="pm"><div class="ptrack" id="ptrack"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CUSTOMERS ============ -->
+  <section class="greyz cust" id="customers" data-theme="light">
+    <div class="z14">
+      <div class="cust__inner" data-reveal>
+        <div class="eyebrow"><i></i><span>CUSTOMERS</span></div>
+        <div class="cust__grid">
+          <div class="cust__list" id="custList" role="tablist" aria-label="Customers"></div>
+          <div class="cust__review" id="custReview" aria-live="polite">
+            <span class="cust__quote" aria-hidden="true"><svg viewBox="0 0 80 64" fill="none" stroke="#b9a4f5" stroke-width="3" stroke-linejoin="round"><path d="M3 34V14C3 8 7 3 13 3h14c4 0 7 3 7 7v18c0 6-4 10-10 10H14l-5 8c-1 1-2 1-3 0-1 0-3-3-3-6Z"/><path d="M45 34V14c0-6 4-11 10-11h14c4 0 7 3 7 7v18c0 6-4 10-10 10H56l-5 8c-1 1-2 1-3 0-1 0-3-3-3-6Z" transform="translate(-2 0)"/></svg></span>
+            <p class="cust__text" id="custText"></p>
+            <p class="cust__by" id="custBy"></p>
+          </div>
+        </div>
+      </div>
+      <p class="foot">© 2026 Nexora. Genuine devices, sealed and shipped in 24 hours.</p>
     </div>
   </section>
 
