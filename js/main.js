@@ -93,7 +93,7 @@
     faces.forEach(function (ringFaces) {
       ringFaces.forEach(function (arr, ci) {
         var d = ((ci - idx) % N + N) % N; if (d > 3) d = N - d;
-        arr.forEach(function (f) { f.style.opacity = DEPTH[d]; });
+        arr.forEach(function (f) { f.style.opacity = DEPTH[d]; f.classList.toggle('is-front', ci === idx); });
       });
     });
   }
@@ -306,11 +306,32 @@
         var r = t.getBoundingClientRect();
         var nx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), ny = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
         t.classList.add('is-tilting');
-        t.style.transform = 'rotateY(' + (nx * 9).toFixed(2) + 'deg) rotateX(' + (-ny * 9).toFixed(2) + 'deg) scale(0.985)';
+        t.style.transform = 'rotateY(' + (nx * 3).toFixed(2) + 'deg) rotateX(' + (-ny * 3).toFixed(2) + 'deg) scale(1.03)';
       });
       t.addEventListener('mouseleave', function () { t.classList.remove('is-tilting'); t.style.transform = ''; });
     });
   }
+
+  /* ---------------- Why Nexora: stat count-up ---------------- */
+  (function () {
+    var nums = Array.prototype.slice.call(document.querySelectorAll('.stat b'));
+    function run(el) {
+      var m = /^(\d+)(.*)$/.exec(el.getAttribute('data-final')); if (!m) return;
+      var to = +m[1], suf = m[2], t0 = null;
+      if (reduce) { el.textContent = m[0]; return; }
+      function step(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(to * e) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    nums.forEach(function (el) { el.setAttribute('data-final', el.textContent); if (!reduce) el.textContent = el.textContent.replace(/^\d+/, '0'); });
+    if (!('IntersectionObserver' in window)) { nums.forEach(function (el) { el.textContent = el.getAttribute('data-final'); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }); }, { threshold: 0.6 });
+    nums.forEach(function (el) { io.observe(el); });
+  })();
 
   /* ---------------- The Edit: tabs ---------------- */
   var tabsEl = $('editTabs'), pill = $('tabsPill'), panel = $('editPanel');
