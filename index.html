@@ -3,22 +3,122 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thrissur Pooram</title>
-  <meta name="description" content="Thrissur Pooram website. Coming soon.">
+  <title>Nexora | Flagship electronics, hand-picked</title>
+  <meta name="description" content="Nexora is a curated electronics store: smartphones, laptops, headphones, smartwatches, tablets and accessories. Genuine, sealed, shipped in 24 hours.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <style>
-    :root { color-scheme: light dark; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center;
-           font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #2a0705; color: #fde68a; padding: 16px; box-sizing: border-box; }
-    h1 { font-size: clamp(2.2rem, 8vw, 4rem); margin: 16px 0 8px; font-family: Georgia, serif; }
-    p { color: #f4ebe0; opacity: .85; margin: 0; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    /* Layout scale: the design is 1920px wide, so everything is scaled to the viewport width. Set early to avoid a flash. */
+    (function () {
+      var r = document.documentElement, w = r.clientWidth || window.innerWidth;
+      r.style.setProperty('--s', w >= 900 ? (w / 1920).toFixed(5) : '1');
+      r.style.setProperty('--H', Math.max(1080, Math.round(window.innerHeight / (w / 1920))) + 'px');
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <main>
-    <img src="assets/favicon.svg" alt="" width="72" height="72">
-    <h1>Thrissur Pooram</h1>
-    <p>Website coming soon.</p>
-  </main>
+
+  <!-- Fixed scroll progress bar -->
+  <div class="progress" id="progress" aria-hidden="true"><div class="progress__fill" id="progressFill"></div></div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-label="Featured categories">
+    <div class="stage" id="stage">
+
+      <div class="mid">
+        <div class="glow glow--wide" aria-hidden="true"></div>
+        <div class="glow" aria-hidden="true"></div>
+
+        <div class="carousel" id="carousel" aria-hidden="true">
+          <div class="tilt" id="tilt">
+            <div class="core-glow"></div>
+            <div class="ring" id="ring"></div>
+          </div>
+        </div>
+
+        <p class="hero__label" id="heroLabel">01 — SMARTPHONES</p>
+        <h1 class="hero__headline" id="heroHeadline">Pocket-sized flagship</h1>
+        <p class="hero__sub" id="heroSub">Flagship cameras, titanium frames, all-day silicon.</p>
+
+        <div class="hero__cta" id="heroCta">
+          <a class="shop" id="shopBtn" href="#departments">
+            <span class="shop__text" id="shopText">Shop Smartphones</span>
+            <span class="shop__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="browse" href="#departments">Browse all 6 categories</a>
+        </div>
+      </div>
+
+      <header class="header">
+        <label class="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input type="search" placeholder="Search" aria-label="Search products" autocomplete="off">
+        </label>
+        <button class="icon-btn" type="button" aria-label="Wishlist">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8.5-5-8.5-11A4.75 4.75 0 0 1 12 6.8a4.75 4.75 0 0 1 8.5 2.7c0 6-8.5 11-8.5 11Z"/></svg>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Shopping bag">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        </button>
+        <a class="signin" href="#">Sign in</a>
+      </header>
+
+      <nav class="catnav" id="catnav" aria-label="Categories"></nav>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="scroll-cue__line"><i></i></span>
+        <span class="scroll-cue__text">SCROLL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY NEXORA (white) ============ -->
+  <section class="white why" id="why">
+    <div class="zoomwrap">
+      <div class="marquees" aria-hidden="true">
+        <div class="marquee marquee--1"><div class="marquee__track" data-marquee="0"></div></div>
+        <div class="marquee marquee--2"><div class="marquee__track" data-marquee="3"></div></div>
+      </div>
+      <p class="sr-only">Ships in 24 hours. No cost EMI on cards. Sealed manufacturer warranty. Free express delivery over ₹5000. 7 days replacement. Genuine serial number.</p>
+
+      <div class="why__content">
+        <div class="why__intro">
+          <div class="why__left"><div class="eyebrow"><i></i><span>WHY NEXORA</span></div></div>
+          <p class="statement" id="statement">Six categories. Hand-picked flagship devices. Delivered fast, sealed, and backed by real warranties. Every piece is genuine, serial-numbered and ready to ship the day you order it.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>24</b><span>Flagship devices in stock</span></div>
+          <div class="stat"><b>6</b><span>Curated categories</span></div>
+          <div class="stat"><b>24h</b><span>Dispatch window</span></div>
+          <div class="stat"><b>7-day</b><span>Replacement</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEPARTMENTS (white) ============ -->
+  <section class="white depts" id="departments">
+    <div class="zoomwrap">
+      <div class="depts__head">
+        <div class="depts__title">
+          <div class="eyebrow"><i></i><span>THE DEPARTMENTS</span></div>
+          <h2>Six aisles. Nothing filler.</h2>
+        </div>
+        <p class="depts__note">Pick a department to see every device we stock in it, with live prices and stock.</p>
+      </div>
+
+      <div class="bento" id="bento">
+        <!-- tiles are generated from the category data in js/main.js -->
+      </div>
+    </div>
+  </section>
+
+  <noscript><p style="padding:24px;text-align:center">Nexora works best with JavaScript enabled.</p></noscript>
+  <script src="js/main.js"></script>
 </body>
 </html>
