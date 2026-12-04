@@ -529,3 +529,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .spot__lead { width: 400px; font-size: 22px; }
 .spot__hint { width: 400px; }
 .spot__intro { width: 430px; }
+
+/* spotlight: keep headline above cards, with a black fade behind it */
+.spot__intro { z-index: 10; }
+.spot__intro::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: -80px; top: -232px; height: 900px; width: 780px;
+  background: linear-gradient(90deg, #000 0%, #000 55%, rgba(0, 0, 0, 0) 100%); }
