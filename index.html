@@ -46,7 +46,7 @@
         <div class="hero__cta" id="heroCta">
           <a class="shop" id="shopBtn" href="#departments">
             <span class="shop__text" id="shopText">Shop Smartphones</span>
-            <span class="shop__arrow" aria-hidden="true">→</span>
+            <span class="shop__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
           <a class="browse" href="#departments">Browse all 6 categories</a>
         </div>
@@ -112,6 +112,34 @@
 
       <div class="bento" id="bento">
         <!-- tiles are generated from the category data in js/main.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE EDIT (white) ============ -->
+  <section class="white edit" id="edit">
+    <div class="zoomwrap">
+      <div class="edit__head" data-reveal>
+        <div class="eyebrow"><i></i><span>THE EDIT</span></div>
+        <h2>What people are actually buying</h2>
+      </div>
+
+      <div class="tabs" id="editTabs" role="tablist" aria-label="The Edit" data-reveal>
+        <span class="tabs__pill" id="tabsPill" aria-hidden="true"></span>
+        <button class="tabs__btn is-active" role="tab" id="tab-picks" aria-selected="true" aria-controls="editPanel" type="button">Editor's picks</button>
+        <button class="tabs__btn" role="tab" id="tab-trending" aria-selected="false" aria-controls="editPanel" tabindex="-1" type="button">Trending</button>
+        <button class="tabs__btn" role="tab" id="tab-landed" aria-selected="false" aria-controls="editPanel" tabindex="-1" type="button">Just landed</button>
+      </div>
+
+      <div class="edit__panel" id="editPanel" role="tabpanel" aria-labelledby="tab-picks" data-reveal>
+        <p class="edit__empty" id="editEmpty">Nothing here yet — check back after the next drop.</p>
+      </div>
+
+      <div class="edit__cta" data-reveal>
+        <a class="outline-btn" id="browseAll" href="#departments">
+          <span>Browse all devices</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
     </div>
   </section>
