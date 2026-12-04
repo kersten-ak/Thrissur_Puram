@@ -292,9 +292,9 @@
   /* ---------------- Departments ---------------- */
   var ARROW = '<svg viewBox="0 0 26 26" fill="none" stroke="#0B0B0F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19 19 7M9 7h10v10"/></svg>';
   var CLASSES = ['tile--phone', 'tile--wide', 'tile--wide', 'tile--third', 'tile--third', 'tile--third'];
-  var NAMES = ['Smartphones', 'Laptops', 'Headphones', 'Smart-<br>watches', 'Tablets', 'Accessories'];
+  var NAMES = ['Smartphones', 'Laptops', 'Headphones', 'Smart&shy;watches', 'Tablets', 'Accessories'];
   $('bento').innerHTML = CATS.map(function (c, i) {
-    return '<a class="tile ' + CLASSES[i] + '" href="#' + c.name.toLowerCase() + '" aria-label="' + c.name + ', ' + c.count + ' devices">' +
+    return '<a class="tile ' + CLASSES[i] + '" style="--tint:' + c.color + '" href="#' + c.name.toLowerCase() + '" aria-label="' + c.name + ', ' + c.count + ' devices">' +
       '<img class="tile__img" src="' + PHOTO(c.photo, 1200) + '" alt="" loading="lazy" decoding="async">' +
       '<span class="tile__shade"></span><span class="tile__icon">' + icon(c.icon) + '</span><span class="tile__go">' + ARROW + '</span>' +
       '<span class="tile__num">0' + (i + 1) + '</span>' +
@@ -370,7 +370,7 @@
     var p = range > 0 ? clamp(-r.top / range, 0, 1) : 0;
     spotTrack.style.transform = 'translateX(' + (-p * spotTravel) + 'px)';
     spotProg.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-    spotFade.style.opacity = clamp(p * 8, 0, 1).toFixed(3);
+    spotFade.style.opacity = (clamp(p * 8, 0, 1) * (1 - clamp((p - 0.1) / 0.12, 0, 1))).toFixed(3);
   }
 
   /* ---------------- Launch: countdown + coupon ---------------- */
