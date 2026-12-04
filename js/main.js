@@ -39,6 +39,7 @@
     var w = root.clientWidth || window.innerWidth;
     var s = w >= 900 ? w / 1920 : 1;
     root.style.setProperty('--s', s.toFixed(5));
+    root.style.setProperty('--m', (Math.min(w, 600) / 1100).toFixed(5));
     root.style.setProperty('--H', Math.max(1080, Math.round(window.innerHeight / (w / 1920))) + 'px');
   }
   setScale();
@@ -47,29 +48,32 @@
   /* ------------------------------------------------------------------
      Hero: build the cylinder ring (6 cards x 6 strips)
      ------------------------------------------------------------------ */
-  var ring = $('ring');
-  var frag = document.createDocumentFragment();
-  CATS.forEach(function (c, ci) {
-    for (var k = 0; k < 6; k++) {
-      var slot = document.createElement('div');
-      slot.className = 'slot';
-      slot.style.transform = 'rotateY(' + (ci * 60 - 20 + k * 8) + 'deg)';
-      var strip = document.createElement('div');
-      strip.className = 'strip';
-      var face = document.createElement('div');
-      face.className = 'face';
-      face.style.left = (-k * 46) + 'px';
-      face.style.setProperty('--c', c.color);
-      var photo = document.createElement('div');
-      photo.className = 'face__photo';
-      photo.style.setProperty('--img', 'url("' + PHOTO(c.photo, 900) + '")');
-      face.appendChild(photo);
-      strip.appendChild(face);
-      slot.appendChild(strip);
-      frag.appendChild(slot);
-    }
-  });
-  ring.appendChild(frag);
+  var rings = Array.prototype.slice.call(document.querySelectorAll('[data-ring]'));
+  function buildRing(ring) {
+    var frag = document.createDocumentFragment();
+    CATS.forEach(function (c, ci) {
+      for (var k = 0; k < 6; k++) {
+        var slot = document.createElement('div');
+        slot.className = 'slot';
+        slot.style.transform = 'rotateY(' + (ci * 60 - 20 + k * 8) + 'deg)';
+        var strip = document.createElement('div');
+        strip.className = 'strip';
+        var face = document.createElement('div');
+        face.className = 'face';
+        face.style.left = (-k * 69) + 'px';
+        face.style.setProperty('--c', c.color);
+        var photo = document.createElement('div');
+        photo.className = 'face__photo';
+        photo.style.setProperty('--img', 'url("' + PHOTO(c.photo, 900) + '")');
+        face.appendChild(photo);
+        strip.appendChild(face);
+        slot.appendChild(strip);
+        frag.appendChild(slot);
+      }
+    });
+    ring.appendChild(frag);
+  }
+  rings.forEach(buildRing);
 
   /* Category nav */
   var catnav = $('catnav');
@@ -133,7 +137,7 @@
     var delta = ((i - prev) % N + N) % N;
     if (delta > N / 2) delta -= N;
     angle -= delta * 60;
-    ring.style.transform = 'rotateY(' + angle + 'deg)';
+    rings.forEach(function (r) { r.style.transform = 'rotateY(' + angle + 'deg)'; });
 
     root.style.setProperty('--accent', CATS[i].color);
     navItems.forEach(function (b, k) { b.classList.toggle('is-active', k === i); fills[k].style.transform = 'scaleX(0)'; });
@@ -154,16 +158,23 @@
     });
   }
 
-  /* Cursor parallax on the ring (+/-12deg Y, +/-6deg X, eased) */
-  var tilt = $('tilt'), hero = $('top');
-  var tx = 0, ty = 0, cx = 0, cy = 0;
+  /* 3D hover: the scene tilts and drifts toward the pointer (rotateY 8deg, rotateX 5deg, up to 20px), eased.
+     When the pointer is below the ring, the ring lifts on that side. */
+  var tilts = Array.prototype.slice.call(document.querySelectorAll('[data-tilt]'));
+  var scene = $('scene'), hero = $('top');
+  var tx = 0, ty = 0, cx = 0, cy = 0, lt = 0, lc = 0;
+  var wide = window.matchMedia('(min-width: 900px)');
   window.addEventListener('mousemove', function (e) {
     var r = hero.getBoundingClientRect();
-    if (e.clientY < r.top || e.clientY > r.bottom) return;
-    tx = ((e.clientX / window.innerWidth) * 2 - 1) * 12;
-    ty = -(((e.clientY - r.top) / r.height) * 2 - 1) * 6;
+    if (!wide.matches || e.clientY < r.top || e.clientY > r.bottom) return;
+    var s = r.width / 1920;
+    var oy = r.top + ((r.height / s - 1080) / 2) * s;           // top of the 1080px scene area
+    var nx = Math.max(-1, Math.min(1, (e.clientX - (r.left + 1250 * s)) / (960 * s)));
+    var ny = Math.max(-1, Math.min(1, (e.clientY - (oy + 500 * s)) / (540 * s)));
+    tx = nx; ty = ny;
+    lt = (e.clientY - oy) / s > 715 ? 1 : 0;
   });
-  hero.addEventListener('mouseleave', function () { tx = 0; ty = 0; });
+  hero.addEventListener('mouseleave', function () { tx = 0; ty = 0; lt = 0; });
 
   /* Magnetic shop button */
   var shop = $('shopBtn');
@@ -186,7 +197,10 @@
     last = now;
     cx += (tx - cx) * 0.08;
     cy += (ty - cy) * 0.08;
-    tilt.style.transform = 'rotateX(' + cy.toFixed(3) + 'deg) rotateY(' + cx.toFixed(3) + 'deg)';
+    lc += (lt - lc) * 0.08;
+    var tf = 'translate(' + (cx * 20).toFixed(2) + 'px,' + (cy * 20).toFixed(2) + 'px) rotateX(' + (-cy * 5).toFixed(3) + 'deg) rotateY(' + (cx * 8).toFixed(3) + 'deg)';
+    for (var q = 0; q < tilts.length; q++) tilts[q].style.transform = tf;
+    scene.style.setProperty('--lift', lc.toFixed(3));
     if (!document.hidden) {
       elapsed += dt;
       if (elapsed >= DURATION) go(idx + 1);
