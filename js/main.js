@@ -177,18 +177,21 @@
   hero.addEventListener('mouseleave', function () { tx = 0; ty = 0; lt = 0; });
 
   /* Magnetic shop button */
-  var shop = $('shopBtn');
-  shop.addEventListener('mousemove', function (e) {
-    var r = shop.getBoundingClientRect();
-    var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-    var clamp = function (v) { return Math.max(-12, Math.min(12, v)); };
-    shop.style.transition = 'transform 0.15s ease-out';
-    shop.style.transform = 'translate(' + clamp(dx * 0.3) + 'px,' + clamp(dy * 0.3) + 'px)';
-  });
-  shop.addEventListener('mouseleave', function () {
-    shop.style.transition = '';
-    shop.style.transform = '';
-  });
+  function magnetic(el) {
+    el.addEventListener('mousemove', function (e) {
+      var r = el.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      var clamp = function (v) { return Math.max(-12, Math.min(12, v)); };
+      el.style.transition = 'transform 0.15s ease-out';
+      el.style.transform = 'translate(' + clamp(dx * 0.3) + 'px,' + clamp(dy * 0.3) + 'px)';
+    });
+    el.addEventListener('mouseleave', function () {
+      el.style.transition = '';
+      el.style.transform = '';
+    });
+  }
+  magnetic($('shopBtn'));
+  magnetic($('browseAll'));
 
   /* Frame loop: parallax easing + auto-advance progress */
   var last = performance.now();
@@ -289,9 +292,80 @@
       '<span class="tile__shade"></span>' +
       '<span class="tile__icon">' + icon(c.icon) + '</span>' +
       '<span class="tile__go">' + ARROW + '</span>' +
+      '<span class="tile__num">0' + (i + 1) + '</span>' +
       '<span class="tile__label"><span class="tile__count">' + c.count + ' devices</span>' +
-      '<span class="tile__num">0' + (i + 1) + '</span><span class="tile__name">' + c.name + '</span></span></a>';
+      '<span class="tile__name">' + c.name + '</span></span></a>';
   }).join('');
+
+  /* ------------------------------------------------------------------
+     The Edit: tab switcher (sliding black pill) + panel
+     ------------------------------------------------------------------ */
+  var tabsEl = $('editTabs'), pill = $('tabsPill'), panel = $('editPanel');
+  var tabBtns = Array.prototype.slice.call(tabsEl.querySelectorAll('.tabs__btn'));
+  function movePill() {
+    var a = tabsEl.querySelector('.is-active');
+    pill.style.width = a.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+  }
+  function selectTab(b, focus) {
+    tabBtns.forEach(function (t) {
+      var on = t === b;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panel.setAttribute('aria-labelledby', b.id);
+    movePill();
+    if (focus) b.focus();
+    // swap the panel (same empty state for every tab, for now)
+    panel.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 350, easing: 'ease-out' });
+  }
+  tabBtns.forEach(function (b, i) {
+    b.addEventListener('click', function () { selectTab(b); });
+    b.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (n) { e.preventDefault(); e.stopPropagation(); selectTab(tabBtns[(i + n + tabBtns.length) % tabBtns.length], true); }
+    });
+  });
+  var pillBase = pill.style.transition;
+  pill.style.transition = 'none';
+  movePill();
+  requestAnimationFrame(function () { pill.style.transition = pillBase; });
+  window.addEventListener('resize', function () { pill.style.transition = 'none'; movePill(); requestAnimationFrame(function () { pill.style.transition = pillBase; }); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { pill.style.transition = 'none'; movePill(); requestAnimationFrame(function () { pill.style.transition = pillBase; }); });
+
+  /* ------------------------------------------------------------------
+     Scroll reveal: fade in + slide up, staggered within a section.
+     The hero is excluded (it has its own animations).
+     ------------------------------------------------------------------ */
+  (function () {
+    var groups = [
+      ['.marquees', '.why__left', '#statement', '.stat'],
+      ['.depts__title', '.depts__note', '.tile'],
+      ['.edit__head', '.tabs', '.edit__panel', '.edit__cta']
+    ];
+    var targets = [];
+    groups.forEach(function (sels) {
+      var k = 0;
+      sels.forEach(function (sel) {
+        Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
+          el.setAttribute('data-reveal', '');
+          el.style.setProperty('--d', (Math.min(k, 6) * 0.1).toFixed(2) + 's');
+          k++;
+          targets.push(el);
+        });
+      });
+    });
+    if (!('IntersectionObserver' in window)) return;
+    root.classList.add('js-reveal');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  })();
 
   /* ------------------------------------------------------------------
      Go
