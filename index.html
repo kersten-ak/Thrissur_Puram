@@ -20,6 +20,7 @@
     })();
   </script>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/home-extra.css">
 </head>
 <body>
 
@@ -27,23 +28,21 @@
 
   <!-- ============ HEADER (fixed, hides on scroll down) ============ -->
   <header class="header" id="header">
-    <a class="brand-logo" href="#top" aria-label="nexora home">
+    <a class="brand-logo" href="index.html" aria-label="nexora home">
       <span class="logo__box">N</span><span class="logo__word">nexora</span>
     </a>
     <nav class="mainnav" aria-label="Main">
-      <a href="#departments">Shop</a><a href="#edit">New in</a><a href="#spotlight">PC Builder</a><a href="#launch">Offers</a>
+      <a href="shop.html">Shop</a><a href="new.html">New in</a><a href="builder.html">PC Builder</a><a href="offers.html">Offers</a>
     </nav>
     <div class="header__right">
-      <label class="search">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <input type="search" placeholder="Search devices, brands" aria-label="Search products" autocomplete="off">
-      </label>
-      <button class="icon-btn" type="button" aria-label="Wishlist">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8.5-5-8.5-11A4.75 4.75 0 0 1 12 6.8a4.75 4.75 0 0 1 8.5 2.7c0 6-8.5 11-8.5 11Z"/></svg>
-      </button>
-      <button class="icon-btn" type="button" aria-label="Shopping bag">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3 5H4z"/><path d="M4 8.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19V8.5"/><path d="M9 12.5a3 3 0 0 0 6 0"/></svg>
-      </button>
+      <form class="search" role="search" action="shop.html" method="get">
+        <button type="submit" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        <input type="search" name="q" placeholder="Search devices, brands" aria-label="Search products" autocomplete="off">
+      </form>
+      <a class="icon-btn" href="wishlist.html" aria-label="Wishlist">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8.5-5-8.5-11A4.75 4.75 0 0 1 12 6.8a4.75 4.75 0 0 1 8.5 2.7c0 6-8.5 11-8.5 11Z"/></svg></a>
+      <a class="icon-btn" href="cart.html" aria-label="Shopping bag">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3 5H4z"/><path d="M4 8.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19V8.5"/><path d="M9 12.5a3 3 0 0 0 6 0"/></svg><span class="badge" id="cart-count" data-n="0">0</span></a>
       <a class="signin" href="signin.html">Sign in</a>
     </div>
   </header>
@@ -66,11 +65,11 @@
         <h1 class="hero__headline" id="heroHeadline">Pocket-sized <em>flagship</em></h1>
         <p class="hero__sub" id="heroSub">Flagship cameras, titanium frames, all-day silicon.</p>
         <div class="hero__cta" id="heroCta">
-          <a class="shop" id="shopBtn" href="#departments">
+          <a class="shop" id="shopBtn" href="shop.html">
             <span class="shop__text" id="shopText">Shop Smartphones</span>
             <span class="shop__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </a>
-          <a class="browse" href="#departments">Browse all 6 categories</a>
+          <a class="browse" href="shop.html">Browse all 6 categories</a>
         </div>
       </div>
 
@@ -139,7 +138,7 @@
         <p class="edit__empty">Nothing here yet — check back after the next drop.</p>
       </div>
       <div class="edit__cta">
-        <a class="outline-btn" id="browseAll" href="#departments">
+        <a class="outline-btn" id="browseAll" href="shop.html">
           <span>Browse all devices</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -182,7 +181,7 @@
                 <svg id="icCheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
               </span>
             </button>
-            <a class="start" href="#departments"><span>Start Shopping</span><b aria-hidden="true">→</b></a>
+            <a class="start" href="shop.html"><span>Start Shopping</span><b aria-hidden="true">→</b></a>
           </div>
         </div>
         <div class="timer">
@@ -242,5 +241,6 @@
 
   <noscript><p style="padding:24px;text-align:center">Nexora works best with JavaScript enabled.</p></noscript>
   <script src="js/main.js"></script>
+  <script src="js/nav.js"></script>
 </body>
 </html>

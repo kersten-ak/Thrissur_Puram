@@ -1,0 +1,1 @@
+(function(){try{var c=JSON.parse(localStorage.getItem("nexoraCart")||"[]"),n=c.reduce(function(s,i){return s+i.quantity},0),e=document.getElementById("cart-count");if(e){e.textContent=n;e.setAttribute("data-n",n)}}catch(x){}})();

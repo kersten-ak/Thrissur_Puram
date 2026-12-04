@@ -1,0 +1,4 @@
+.search button{display:grid;place-items:center;color:inherit;flex:none}
+a.icon-btn{position:relative}
+.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#9464D9;color:#fff;font:600 11px/18px var(--font);text-align:center}
+.badge[data-n="0"]{display:none}

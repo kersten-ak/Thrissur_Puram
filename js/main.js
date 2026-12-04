@@ -103,7 +103,7 @@
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'catnav__item'; b.style.left = (i * 180) + 'px';
     b.innerHTML = '<span class="catnav__track"><span class="catnav__fill"></span></span><span class="catnav__num">0' + (i + 1) + '</span><span class="catnav__name">' + c.name + '</span>';
-    b.addEventListener('click', function () { go(i, true); });
+    b.addEventListener('click', function () { if (i === idx) location.href = 'shop.html?category=' + encodeURIComponent(c.name); else go(i, true); });
     catnav.appendChild(b);
     return b;
   });
@@ -122,6 +122,7 @@
     elHead.innerHTML = c.head;
     elSub.textContent = c.sub;
     elShopText.textContent = 'Shop ' + c.name;
+    $('shopBtn').href = 'shop.html?category=' + encodeURIComponent(c.name);
   }
   function animateIn(withLabel) {
     textEls.forEach(function (el, k) {
@@ -294,7 +295,7 @@
   var CLASSES = ['tile--phone', 'tile--wide', 'tile--wide', 'tile--third', 'tile--third', 'tile--third'];
   var NAMES = ['Smartphones', 'Laptops', 'Headphones', 'Smart&shy;watches', 'Tablets', 'Accessories'];
   $('bento').innerHTML = CATS.map(function (c, i) {
-    return '<a class="tile ' + CLASSES[i] + '" style="--tint:' + c.color + '" href="#' + c.name.toLowerCase() + '" aria-label="' + c.name + ', ' + c.count + ' devices">' +
+    return '<a class="tile ' + CLASSES[i] + '" style="--tint:' + c.color + '" href="shop.html?category=' + encodeURIComponent(c.name) + '" aria-label="' + c.name + ', ' + c.count + ' devices">' +
       '<img class="tile__img" src="' + PHOTO(c.photo, 1200) + '" alt="" loading="lazy" decoding="async">' +
       '<span class="tile__shade"></span><span class="tile__icon">' + icon(c.icon) + '</span><span class="tile__go">' + ARROW + '</span>' +
       '<span class="tile__num">0' + (i + 1) + '</span>' +
@@ -363,9 +364,10 @@
     { cat: 'Headphones', brand: 'Sony', name: 'WH-1000XM6', chips: ['40mm HD driver', '4Hz–40,000Hz', '30 hours (ANC on)'], price: '₹39,990', photo: CATS[2].photo },
     { cat: 'Smartwatch', brand: 'Apple', name: 'Watch Series 10', chips: ['46mm LTPO OLED Retina', 'Apple S10', 'Up to 18 hours'], price: '₹46,900', photo: CATS[3].photo }
   ];
+  var SPOTCAT = { Smartphone: 'Smartphones', Laptop: 'Laptops', Tablet: 'Tablets', Headphones: 'Headphones', Smartwatch: 'Smartwatches' };
   var spotTrack = $('spotTrack');
   var spotHtml = SPOT.map(function (p, i) {
-    return '<a class="scard" href="#departments" style="left:' + (520 + i * 774) + 'px" aria-label="' + p.brand + ' ' + p.name.replace(/"/g, '') + '">' +
+    return '<a class="scard" href="shop.html' + (SPOTCAT[p.cat] ? '?category=' + SPOTCAT[p.cat] : '') + '" style="left:' + (520 + i * 774) + 'px" aria-label="' + p.brand + ' ' + p.name.replace(/"/g, '') + '">' +
       '<img class="scard__img" src="' + PHOTO(p.photo, 1200) + '" alt="" loading="lazy" decoding="async"><span class="scard__shade"></span>' +
       '<span class="scard__idx">0' + (i + 1) + '</span><span class="scard__pill">' + p.cat + '</span>' +
       '<span class="scard__stack"><span class="scard__brand" style="display:block">' + p.brand + '</span><span class="scard__name" style="display:block">' + p.name.replace(/&/g, '&amp;') + '</span>' +
@@ -423,6 +425,7 @@
   function pickBrand(el) {
     var b = el.getAttribute('data-b'); curBrand = curBrand === b ? '' : b;
     Array.prototype.forEach.call(ptrack.querySelectorAll('.pbrand'), function (x) { x.classList.toggle('is-on', curBrand && x.getAttribute('data-b') === curBrand); });
+    if (curBrand) setTimeout(function () { location.href = 'shop.html?brand=' + encodeURIComponent(curBrand); }, 250);
     hint.textContent = curBrand ? 'Showing ' + curBrand + '. Tap again to clear.' : 'Tap a brand to filter the catalogue.';
   }
   ptrack.addEventListener('click', function (e) { var t = e.target.closest('.pbrand'); if (t) pickBrand(t); });

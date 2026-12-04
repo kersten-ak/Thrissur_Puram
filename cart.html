@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart | Nexora</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/store.css">
+<link rel="stylesheet" href="css/header.css">
+</head>
+<body data-page="cart">
+<header class="header is-light" id="header">
+    <a class="brand-logo" href="index.html" aria-label="nexora home"><span class="logo__box">N</span><span class="logo__word">nexora</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="shop.html">Shop</a><a href="new.html">New in</a><a href="builder.html">PC Builder</a><a href="offers.html">Offers</a></nav>
+    <div class="header__right">
+      <form class="search" role="search" action="shop.html" method="get" id="hdrSearch">
+        <button type="submit" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        <input type="search" name="q" id="hdrQ" placeholder="Search devices, brands" aria-label="Search products" autocomplete="off">
+      </form>
+      <a class="icon-btn" href="wishlist.html" aria-label="Wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8.5-5-8.5-11A4.75 4.75 0 0 1 12 6.8a4.75 4.75 0 0 1 8.5 2.7c0 6-8.5 11-8.5 11Z"/></svg></a>
+      <a class="icon-btn" href="cart.html" aria-label="Shopping bag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10l3 5H4z"/><path d="M4 8.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19V8.5"/><path d="M9 12.5a3 3 0 0 0 6 0"/></svg><span class="badge" id="cart-count" data-n="0">0</span></a>
+      <a class="signin" href="signin.html">Sign in</a>
+    </div>
+  </header>
+<main>
+<section class="page-section active-page" id="page-cart">
+    <section class="cart-page">
+      <h1>Shopping Cart <span id="cart-heading-count">(0 items)</span></h1>
+      <div class="cart-layout">
+        <div class="cart-items-panel" id="cart-items-panel"></div>
+        <aside class="order-summary">
+          <h2>Order Summary</h2><div class="summary-divider"></div>
+          <label class="promo-label" for="promo-input">PROMO CODE</label>
+          <div class="promo-entry"><input id="promo-input" type="text" placeholder="Enter promo code"><button id="apply-promo">Apply</button></div>
+          <p class="promo-feedback" id="promo-feedback"></p>
+          <div class="summary-line"><span>Subtotal</span><strong id="cart-subtotal">₹0</strong></div>
+          <div class="summary-line"><span>Shipping</span><strong>Free</strong></div>
+          <div class="summary-line"><span>Tax (GST)</span><strong id="cart-tax">₹0</strong></div>
+          <div class="summary-divider total-divider"></div>
+          <div class="total-line"><span>TOTAL PAYABLE</span><strong id="cart-total">₹0</strong></div>
+          <button class="checkout-button" id="checkout-button">Proceed to Checkout</button>
+        </aside>
+      </div>
+    </section>
+  </section>
+</main>
+<!-- FOOTER: SHARED BY ALL TABS -->
+<section class="newsletter">
+  <div class="newsletter-copy">
+    <h2>ONE EMAIL A WEEK</h2>
+    <p>only when it's worth it</p>
+  </div>
+  <div class="newsletter-entry">
+    <form id="newsletter-form">
+      <input type="email" id="email-input" placeholder="Your email address" required>
+      <button type="submit">Subscribe <i class="fa-solid fa-arrow-right"></i></button>
+    </form>
+    <small>You can unsubscribe anytime.</small>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-contact">
+      <a href="index.html" class="logo">nexora<span>.</span></a>
+      <p class="footer-description">Technology, thoughtfully discovered.<br>Experiences, beautifully delivered.</p>
+      <div class="contact-list">
+        <p><i class="fa-solid fa-location-dot"></i> HQ, Koramangala, Bangalore 560057</p>
+        <p><i class="fa-solid fa-phone"></i> 9481800</p>
+        <p><i class="fa-solid fa-envelope"></i> support@nexora.com</p>
+      </div>
+      <div class="social-links">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h3>Shop</h3>
+      <a href="shop.html">Shop all</a>
+      <a href="shop.html?category=Smartphones">Smartphones</a>
+      <a href="shop.html?category=Laptops">Laptops</a>
+      <a href="shop.html?category=Headphones">Headphones</a>
+      <a href="shop.html?category=Accessories">Accessories</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Account</h3>
+      <a href="signin.html">Profile</a>
+      <a href="signin.html">Orders</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="cart.html">Cart</a>
+      <a href="signup.html">Create Account</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Company</h3>
+      <a href="index.html">About</a>
+      <a href="mailto:support@nexora.com">Contact</a>
+      <a href="offers.html">FAQ</a>
+      <a href="offers.html">Offers</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 nexora. All rights reserved.</p>
+    <p>Designed for what's next <span>✦</span></p>
+  </div>
+</footer>
+
+
+<script src="js/store.js"></script>
+</body>
+</html>
