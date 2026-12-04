@@ -44,12 +44,11 @@
     inp.addEventListener('input', function () {
       if (inp.closest('.field').classList.contains('invalid')) setError(inp, rule(inp.value));
       if (inp.name === 'password' && isSignup) meter(inp.value);
-      if (inp.name === 'password' && isSignup && field('confirm').value) setError(field('confirm'), rules.confirm(field('confirm').value));
     });
     inp.addEventListener('change', function () { if (inp.type === 'checkbox') setError(inp, rule()); });
   });
 
-  var colors = ['#ff7a8a', '#ffb066', '#f5e06e', '#6ee7a8'], labels = ['Too weak', 'Weak', 'Okay', 'Strong'];
+  var colors = ['#e5484d', '#f08c3c', '#e2b72a', '#1f9d63'], labels = ['Too weak', 'Weak', 'Okay', 'Strong'];
   function meter(v) {
     var bars = document.querySelectorAll('.meter i'), lbl = document.getElementById('meterLabel');
     if (!bars.length) return;
@@ -62,7 +61,7 @@
     t.addEventListener('click', function () {
       var inp = document.getElementById(t.dataset.target), show = inp.type === 'password';
       inp.type = show ? 'text' : 'password';
-      t.textContent = show ? 'Hide' : 'Show';
+      t.classList.toggle('on', show);
       t.setAttribute('aria-pressed', show);
     });
   });
