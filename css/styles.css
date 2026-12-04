@@ -4,13 +4,14 @@
    black/grey sections at 1440. Below 900px a fluid mobile layout takes over.
    ========================================================================== */
 
-@property --accent { syntax: '<color>'; inherits: true; initial-value: #b9a4f5; }
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #9464d9; }
 
 :root {
   --s: 0.75; --s2: 1; --hs: 1;
-  --accent: #b9a4f5;
-  --lav: #b9a4f5;
-  --purple: #8b5cf6;
+  --brand: #9464d9;
+  --accent: var(--brand);
+  --lav: var(--brand);
+  --purple: var(--brand);
   --ink: #0b0b0f;
   --grey: #6b6b73;
   --line: #e5e5e5;
@@ -32,7 +33,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 /* ---------- Progress bar ---------- */
 .progress { position: fixed; inset: 0 0 auto 0; height: 6px; z-index: 100; background: rgba(255, 255, 255, 0.18); pointer-events: none; }
 .progress__fill { position: absolute; inset: 0; clip-path: inset(0 100% 0 0);
-  background: linear-gradient(90deg, #b9a4f5 0%, #7cc4f8 20%, #ffd94a 40%, #5be08a 60%, #ff8fc7 80%, #2ec4b6 100%); }
+  background: linear-gradient(90deg, #9464d9 0%, #7cc4f8 20%, #ffd94a 40%, #5be08a 60%, #ff8fc7 80%, #2ec4b6 100%); }
 
 /* ---------- Header ---------- */
 .header {
@@ -298,7 +299,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .launch { background: linear-gradient(180deg, #fff 0%, #f2f2f2 100%); color: #fff; }
 .launch .z14 { padding: 60px 15px 60px 22px; }
 .banner { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 471px; padding: 40px 94px 40px 48px; border-radius: 48px; overflow: hidden;
-  background: linear-gradient(90deg, #000 0%, #000 48%, #8b5cf6 100%); }
+  background: linear-gradient(90deg, #000 0%, #000 48%, #9464d9 100%); }
 .banner__left { display: flex; flex-direction: column; align-items: flex-start; }
 .banner__big { margin-top: 14px; font-weight: 700; font-size: 96px; line-height: 100px; letter-spacing: -5px; }
 .banner__sub { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 64px; line-height: 68px; letter-spacing: -1px; color: var(--lav); }
@@ -470,7 +471,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .outline-btn { height: 56px; font-size: 18px; padding: 0 28px; }
 
   .launch .z14 { padding: 28px 16px; }
-  .banner { width: 100%; flex-direction: column; align-items: flex-start; gap: 36px; padding: 36px 24px; border-radius: 32px; background: linear-gradient(160deg, #000 0%, #000 30%, #8b5cf6 120%); }
+  .banner { width: 100%; flex-direction: column; align-items: flex-start; gap: 36px; padding: 36px 24px; border-radius: 32px; background: linear-gradient(160deg, #000 0%, #000 30%, #9464d9 120%); }
   .banner__big { font-size: 68px; line-height: 72px; letter-spacing: -3px; }
   .banner__sub { font-size: 46px; line-height: 50px; }
   .banner__text { width: auto; font-size: 18px; }

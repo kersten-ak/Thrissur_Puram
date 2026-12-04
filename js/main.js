@@ -3,15 +3,15 @@
 (function () {
   'use strict';
 
-  var PHOTO = function (id, w) { if (id.indexOf('assets/') === 0) return new URL(id, document.baseURI).href; return 'https://images.unsplash.com/' + id + '?w=' + (w || 900) + '&q=80&fm=jpg'; };
+  var PHOTO = function (id, w) { if (/^https?:/.test(id)) return id; if (id.indexOf('assets/') === 0) return new URL(id, document.baseURI).href; return 'https://images.unsplash.com/' + id + '?w=' + (w || 900) + '&q=80&fm=jpg'; };
   var $ = function (id) { return document.getElementById(id); };
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
   var CATS = [
-    { name: 'Smartphones',  color: '#b9a4f5', tint: '#d9cdf9', head: 'Pocket-sized <em>flagship</em>',  sub: 'Flagship cameras, titanium frames, all-day silicon.', photo: 'photo-1511707171634-5f897ff02aa9', count: 6, icon: 'phone' },
-    { name: 'Laptops',      color: '#7cc4f8', tint: '#b7defb', head: 'Silicon that <em>thinks</em> faster', sub: 'Workstation power that still fits in a backpack.', photo: 'photo-1515803171005-2d5e90f7b4d3', count: 2, icon: 'laptop' },
+    { name: 'Smartphones',  color: '#9464d9', tint: '#b794e8', head: 'Pocket-sized <em>flagship</em>',  sub: 'Flagship cameras, titanium frames, all-day silicon.', photo: 'photo-1511707171634-5f897ff02aa9', count: 6, icon: 'phone' },
+    { name: 'Laptops',      color: '#7cc4f8', tint: '#b7defb', head: 'Silicon that <em>thinks</em> faster', sub: 'Workstation power that still fits in a backpack.', photo: 'https://www.hindustantimes.com/ht-img/img/2025/11/06/cropped/1-1/Macbook_1762400175629_1762400176119.jpg', count: 2, icon: 'laptop' },
     { name: 'Headphones',   color: '#ffd94a', tint: '#ffea9c', head: 'Silence, <em>engineered</em>',   sub: 'Quiet when you want it. Details when you need it.', photo: 'photo-1505740420928-5e560c06d30e', count: 5, icon: 'headphones' },
     { name: 'Smartwatches', color: '#5be08a', tint: '#a5eebf', head: 'Time,<br><em>reimagined</em>',  sub: 'Health sensors and notifications, on your wrist.', photo: 'assets/smartwatches.webp', count: 2, icon: 'watch' },
     { name: 'Tablets',      color: '#ff8fc7', tint: '#ffc2e0', head: 'Canvas meets <em>compute</em>',  sub: 'A sketchbook, a studio and a second screen.', photo: 'photo-1544244015-0df4b3ffc6b0', count: 2, icon: 'tablet' },
