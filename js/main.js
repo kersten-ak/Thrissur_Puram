@@ -69,7 +69,7 @@
       for (var k = 0; k < STRIPS; k++) {
         var slot = document.createElement('div');
         slot.className = 'slot';
-        slot.style.transform = 'rotateY(' + (ci * 60 - (STRIPS - 1) * STEP / 2 + k * STEP) + 'deg)';
+        slot.style.transform = 'rotateY(' + (-ci * 60 - (STRIPS - 1) * STEP / 2 + k * STEP) + 'deg)';
         var strip = document.createElement('div');
         strip.className = 'strip' + (k === 0 ? ' k0' : k === STRIPS - 1 ? ' k11' : '');
         var face = document.createElement('div');
@@ -142,7 +142,7 @@
     idx = i; elapsed = 0;
     var delta = ((i - prev) % N + N) % N;
     if (delta > N / 2) delta -= N;
-    angle -= delta * 60;
+    angle += delta * 60;
     rings.forEach(function (r) { r.style.transform = 'translateZ(-' + R + 'px) rotateY(' + angle + 'deg)'; });
     spinFloor();
     setDepth(i);
