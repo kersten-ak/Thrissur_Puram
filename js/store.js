@@ -202,9 +202,9 @@ let cartItems = [];
 try { cartItems = JSON.parse(localStorage.getItem("nexoraCart") || "[]"); } catch (e) { cartItems = []; }
 let wishlistItems = [];
 try { wishlistItems = JSON.parse(localStorage.getItem("nexoraWish") || "[]"); } catch (e) { wishlistItems = []; }
-const saveCart = () => { try { localStorage.setItem("nexoraCart", JSON.stringify(cartItems)); } catch (e) {} setBadge(); };
+const saveCart = () => { try { localStorage.setItem("nexoraCart", JSON.stringify(cartItems)); } catch (e) {} setBadge(true); };
 const saveWish = () => { try { localStorage.setItem("nexoraWish", JSON.stringify(wishlistItems)); } catch (e) {} };
-function setBadge(){ const n = cartItems.reduce((s,i)=>s+i.quantity,0); const el = document.getElementById("cart-count"); if (el){ el.textContent = n; el.dataset.n = n; } }
+function setBadge(animate){ const n = cartItems.reduce((s,i)=>s+i.quantity,0); const el = document.getElementById("cart-count"); if (el){ const was = el.dataset.n; el.textContent = n; el.dataset.n = n; el.classList.remove("badge-fade"); if (animate === true && n > 0 && (!was || was === "0")){ void el.offsetWidth; el.classList.add("badge-fade"); } } }
 
 
 const money = value =>
