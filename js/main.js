@@ -284,7 +284,7 @@
     var p = clamp((vh - rect.top) / (vh * 1.1), 0, 1);
     var n = wordEls.length, edge = p * (n + 3);
     for (var i = 0; i < n; i++) {
-      var t = clamp((edge - i) / 3, 0, 1);
+      var t = i < edge - 1 ? 1 : 0; /* word by word, no gradient */
       var c = 'rgb(' + Math.round(G[0] + (K[0] - G[0]) * t) + ',' + Math.round(G[1] + (K[1] - G[1]) * t) + ',' + Math.round(G[2] + (K[2] - G[2]) * t) + ')';
       if (wordEls[i]._c !== c) { wordEls[i].style.color = c; wordEls[i]._c = c; }
     }
