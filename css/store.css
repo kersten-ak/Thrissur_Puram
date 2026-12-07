@@ -915,12 +915,14 @@ a {
   border: 1px solid #ebe8ef;
   border-radius: 10px;
   background: #fff;
-  transition: .22s;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease-out, border-color .22s;
+  transform: translateZ(0);
+  will-change: transform;
 }
+.product-card.is-tilting { transition: transform .12s ease-out, box-shadow .5s ease-out, border-color .22s; }
 
 .product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 9px 25px rgba(28,20,45,.08);
+  box-shadow: 0 18px 40px rgba(28,20,45,.16);
   border-color: #9464D9;
 }
 
@@ -2559,8 +2561,16 @@ body{padding-top:84px}
 .product-image, .product-info, .wishlist-btn, .product-badge, .product-meta, .product-bottom {
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease, color .25s ease;
 }
-.product-image:hover, .product-info:hover { background: #faf9fc; }
 .wishlist-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(35,20,60,.14); border-color: #9464D9; color: #9464D9; }
-.product-badge:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(35,20,60,.12); }
-.product-meta:hover, .product-bottom:hover { transform: translateY(-2px); }
 .product-card .product-image:hover img { transform: scale(1.07); }
+
+/* department-card hover, faithfully: 3D tilt + 1.03 scale (JS), image zoom, shade, arrow button */
+.product-card:hover { transform: scale(1.03); }
+.product-card.is-tilting:hover { transform: none; }
+.product-card .product-image:hover img { transform: scale(1.03); }
+.product-card:hover .product-image img { transform: scale(1.03); }
+.product-go { position: absolute; right: 14px; bottom: 14px; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #111; box-shadow: 0 6px 16px rgba(0,0,0,.14); opacity: 0; transform: scale(.8); transition: opacity .2s ease-out, transform .2s ease-out; pointer-events: none; }
+.product-go svg { width: 20px; height: 20px; transition: transform .2s ease-out; }
+.product-card:hover .product-go { opacity: 1; transform: scale(1); }
+.product-card:hover .product-go svg { transform: translate(3px,-3px); }
+@media (prefers-reduced-motion: reduce) { .product-card, .product-card * { transition-duration: .01s !important; } }
