@@ -26,7 +26,7 @@
     plug: '<path d="M9 2.5v5M15 2.5v5M6 7.5h12v3.5a6 6 0 0 1-12 0z M12 17v4.5"/>'
   };
   var icon = function (n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>'; };
-  var N = CATS.length, DURATION = 6000, R = 717;
+  var N = CATS.length, DURATION = 6000, R = 668, STRIPS = 12, STEP = 4, CHORD = 46.6;
 
   /* ---------------- Scale ---------------- */
   function setScale() {
@@ -66,15 +66,15 @@
     faces[ri] = [];
     CATS.forEach(function (c, ci) {
       faces[ri][ci] = [];
-      for (var k = 0; k < 6; k++) {
+      for (var k = 0; k < STRIPS; k++) {
         var slot = document.createElement('div');
         slot.className = 'slot';
-        slot.style.transform = 'rotateY(' + (ci * 60 - 20 + k * 8) + 'deg)';
+        slot.style.transform = 'rotateY(' + (-ci * 60 - (STRIPS - 1) * STEP / 2 + k * STEP) + 'deg)';
         var strip = document.createElement('div');
-        strip.className = 'strip' + (k === 0 ? ' k0' : k === 5 ? ' k5' : '');
+        strip.className = 'strip' + (k === 0 ? ' k0' : k === STRIPS - 1 ? ' k11' : '');
         var face = document.createElement('div');
         face.className = 'face';
-        face.style.left = (-k * 100) + 'px';
+        face.style.left = (-k * CHORD) + 'px';
         face.style.setProperty('--t', c.tint);
         var photo = document.createElement('div');
         photo.className = 'face__photo';
@@ -131,9 +131,9 @@
     if (withLabel) lbName.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: 500, easing: 'ease-out', fill: 'backwards' });
   }
 
-  /* platform spins the opposite way to the cards, same centre, same duration/easing */
-  var floorSpin = document.querySelector('.floor__spin');
-  function spinFloor() { if (floorSpin) floorSpin.style.transform = 'rotateX(81.4deg) rotateZ(' + (angle) + 'deg)'; }
+  /* platform shares the cylinder's centre and turns the opposite way (same duration/easing) */
+  var platform = $('platform');
+  function spinFloor() { if (platform) platform.style.transform = 'translateZ(-' + R + 'px) rotateY(' + (-angle) + 'deg)'; }
 
   function go(i, user) {
     i = (i + N) % N;
@@ -142,7 +142,7 @@
     idx = i; elapsed = 0;
     var delta = ((i - prev) % N + N) % N;
     if (delta > N / 2) delta -= N;
-    angle -= delta * 60;
+    angle += delta * 60;
     rings.forEach(function (r) { r.style.transform = 'translateZ(-' + R + 'px) rotateY(' + angle + 'deg)'; });
     spinFloor();
     setDepth(i);
