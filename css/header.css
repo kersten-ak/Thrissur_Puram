@@ -11,12 +11,10 @@
 .header.is-hidden { transform: translateY(-88px); }
 .header.is-light { color: #0a0a0d; --nav: #6b6b73; --nav-h: #0a0a0d; }
 .brand-logo { display: flex; align-items: center; gap: 8px; flex: none; }
-.logo__box { width: 40px; height: 40px; border-radius: 12px; background: #fff; color: #000; transition: background 0.2s, color 0.2s; display: grid; place-items: center; font-weight: 700; font-size: 24px; }
+.logo__box { position: relative; overflow: hidden; isolation: isolate; width: 40px; height: 40px; border-radius: 12px; background: #fff; color: #000; transition: background 0.2s, color 0.2s; display: grid; place-items: center; font-weight: 700; font-size: 24px; }
 .logo__word { font-weight: 700; font-size: 24px; letter-spacing: 1px; transition: color 0.2s; }
-.brand-logo:hover .logo__box { background: var(--purple); color: #fff; }
 .header.is-light .logo__box { background: #0a0a0d; color: #fff; }
-.header.is-light .brand-logo:hover .logo__box { background: var(--purple); color: #fff; }
-.mainnav { display: flex; gap: 32px; }
+.header.is-light .mainnav { display: flex; gap: 32px; }
 .mainnav a { font-weight: 500; font-size: 18px; color: var(--nav); transition: color 0.2s ease; }
 .mainnav a:hover { color: var(--nav-h); }
 .header__right { margin-left: auto; display: flex; align-items: center; gap: 0; }
@@ -44,3 +42,8 @@
 @media (max-width:1200px){.header{gap:24px;padding:0 28px}.search{width:200px}}
 @media (max-width:1100px){.mainnav{display:none}}
 @media (max-width:899px){.header{padding:0 16px;gap:8px;height:64px}body{padding-top:64px}.logo__box{width:36px;height:36px;font-size:20px;border-radius:11px}.logo__word{font-size:20px}.search{display:none}.icon-btn{width:40px;height:44px}.signin{height:40px;padding:0 18px;font-size:15px}}
+
+/* Hover: purple fill slides up behind the N; the N itself stays the same */
+.logo__box::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--purple); transform: translateY(101%); transition: transform .35s cubic-bezier(.22,1,.36,1); }
+.brand-logo:hover .logo__box::before { transform: translateY(0); }
+.brand-logo:hover .logo__box { color: #fff; }
