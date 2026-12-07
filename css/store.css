@@ -2580,3 +2580,6 @@ body{padding-top:84px}
 .product-card:hover .product-image .product-image-alt.is-closeup { transform: scale(1.5); }
 .product-card:hover .product-image img:not(.product-image-alt) { transform: scale(1.03); }
 @media (hover: none) { .product-image .product-image-alt { display: none; } }
+
+.product-card .product-image .product-image-alt.has-zoom,
+.product-card:hover .product-image .product-image-alt.has-zoom { transform: scale(var(--alt-zoom, 1)); }

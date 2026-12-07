@@ -223,23 +223,31 @@ const hdrQ = document.getElementById("hdrQ");
 // =====================================
 // PRODUCT CARD CREATION
 // =====================================
-
+// Secondary hover photos: official manufacturer press images (Motorola, Sony, Bose, Apple, Samsung) plus Wikimedia Commons (CC BY / CC BY-SA / PD), hotlinked. All fill the image box edge to edge.
 // Secondary hover photos (Wikimedia Commons, CC BY / CC BY-SA / PD, hotlinked). Products with no entry get a close-up crop of the main photo.
 const SECONDARY_IMAGES = {
   "iPhone 16 Pro Max": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Back_view_of_iPhone_16_Pro_Max_Natural_Titanium.jpg/960px-Back_view_of_iPhone_16_Pro_Max_Natural_Titanium.jpg",
   "Samsung Galaxy S25": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Galaxy_S25_Black_%28front%29.png/960px-Galaxy_S25_Black_%28front%29.png",
   "OnePlus 13": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/OnePlus_13_back.jpg/960px-OnePlus_13_back.jpg",
-  "MacBook Air M3": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/MacBook_Air_%28A2681%29_front.jpg/960px-MacBook_Air_%28A2681%29_front.jpg",
   "Dell XPS 13": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Dell_XPS_13_9350.jpg/960px-Dell_XPS_13_9350.jpg",
   "Samsung Galaxy Watch 7": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Galaxy_Watch_7.jpg/960px-Galaxy_Watch_7.jpg",
   "Apple Watch Series 10": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Apple_Watch_Series_10.png/960px-Apple_Watch_Series_10.png",
-  "iPad Air": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/IPad_Air.png/960px-IPad_Air.png",
-  "Samsung Galaxy Tab S10": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Galaxy_Tab_S10%2B_Back.jpg/960px-Galaxy_Tab_S10%2B_Back.jpg",
-  "AirPods Pro": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/AirPods_Pro_case.jpg/960px-AirPods_Pro_case.jpg",
   "Samsung Galaxy Buds": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/SAMSUNG_Galaxy_Buds%2B_%281%29.jpg/960px-SAMSUNG_Galaxy_Buds%2B_%281%29.jpg",
   "Samsung Galaxy S24 Ultra": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/SAMSUNG_Galaxy_S24_Ultra.jpg/960px-SAMSUNG_Galaxy_S24_Ultra.jpg",
   "iPhone 16": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Back_view_of_iPhone_16_Ultramarine.jpg/960px-Back_view_of_iPhone_16_Ultramarine.jpg",
+  // Official manufacturer press / product images of the exact model (full-bleed, no grey backdrop)
+  "Motorola Edge 50 Ultra": "https://wsrv.nl/?url=motorolanews.com/wp-content/uploads/2024/04/50-ultra-lifestyle-3.png&w=800&h=950&fit=cover&output=jpg&q=82",
+  "Sony WH-1000XM5": "https://www.sony.co.in/image/687e2481771f2dc8462341c56a7f71ae?fmt=jpeg&wid=900&qlt=80",
+  "Bose QuietComfort Ultra": "https://assets.bosecreative.com/transform/0030bb24-fa1a-4b4f-acd2-966244b3181b/QCUHLE24_PDP_GALLERY_SF_Sandstone_01_2400x1800?quality=90&io=width:816,height:667,transform:fit",
+  "MacBook Air M3": "https://www.apple.com/newsroom/images/2024/03/apple-unveils-the-new-13-and-15-inch-macbook-air-with-the-powerful-m3-chip/article/Apple-MacBook-Air-lifestyle-gaming-240304_big.jpg.large_2x.jpg",
+  "Samsung Galaxy Tab S10": "https://images.samsung.com/is/image/samsung/p6pim/in/sm-x826bzaains/gallery/in-galaxy-tab-s10-plus-sm-x820-524846-sm-x826bzaains-thumb-543759656?$Q90_720_720_F_JPG$",
+  "iPad Air": "https://www.apple.com/newsroom/images/2024/05/apple-unveils-the-redesigned-11-inch-and-all-new-13-inch-ipad-air-with-m2/article/Apple-iPad-Air-lifestyle-240507_big.jpg.large.jpg",
+  "AirPods Pro": "https://www.apple.com/newsroom/images/product/airpods/standard/Apple-AirPods-Pro-2nd-gen-hero-220907_big.jpg.large.jpg",
 };
+// Where to centre the crop for photos whose subject is off-centre
+const SECONDARY_POS = { "Sony WH-1000XM5": "58% 60%", "MacBook Air M3": "64% 50%", "iPad Air": "42% 50%" };
+// Zoom for studio renders that float in white space, so the photo fills the whole box
+const SECONDARY_ZOOM = { "Samsung Galaxy Tab S10": 2.3 };
 
 function createProductCard(product) {
   const card = document.createElement("article");
@@ -282,7 +290,7 @@ function createProductCard(product) {
   alt.setAttribute("aria-hidden", "true");
   alt.loading = "lazy";
   const altSrc = SECONDARY_IMAGES[product.name];
-  if (altSrc) { alt.src = altSrc; } else { alt.src = product.image; alt.classList.add("is-closeup"); }
+  if (altSrc) { alt.src = altSrc; if (SECONDARY_POS[product.name]) alt.style.objectPosition = SECONDARY_POS[product.name]; if (SECONDARY_ZOOM[product.name]) { alt.classList.add("has-zoom"); alt.style.setProperty("--alt-zoom", SECONDARY_ZOOM[product.name]); } } else { alt.src = product.image; alt.classList.add("is-closeup"); }
   alt.addEventListener("error", () => { alt.remove(); });
 
   imageArea.append(badge, wishlist, image, alt);
