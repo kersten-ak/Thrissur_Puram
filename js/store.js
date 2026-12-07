@@ -259,7 +259,24 @@ function createProductCard(product) {
   image.alt = product.name;
   image.loading = "lazy";
 
-  imageArea.append(badge, wishlist, image);
+  const go = document.createElement("span");
+  go.className = "product-go";
+  go.setAttribute("aria-hidden", "true");
+  go.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+
+  imageArea.append(badge, wishlist, image, go);
+
+  if (window.matchMedia("(hover: hover) and (min-width: 900px) and (prefers-reduced-motion: no-preference)").matches) {
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect();
+      const nx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1);
+      const ny = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
+      card.classList.add("is-tilting");
+      card.style.transform = "perspective(1000px) rotateY(" + (nx * 3).toFixed(2) + "deg) rotateX(" + (-ny * 3).toFixed(2) + "deg) scale(1.03)";
+    });
+    card.addEventListener("mouseleave", () => { card.classList.remove("is-tilting"); card.style.transform = ""; });
+  }
 
   const info = document.createElement("div");
   info.className = "product-info";
