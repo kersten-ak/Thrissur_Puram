@@ -708,8 +708,29 @@ a {
 }
 
 .choice-row input {
-  accent-color: var(--purple);
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  border-radius: 50%;
+  border: 1.5px solid #b9b3c2;
+  background: transparent;
+  display: grid;
+  place-content: center;
 }
+.choice-row input::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--purple);
+  transform: scale(0);
+  transition: transform .15s ease;
+}
+.choice-row input:checked { border-color: var(--purple); }
+.choice-row input:checked::before { transform: scale(1); }
 
 .pill-list {
   display: flex;
