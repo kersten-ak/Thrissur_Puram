@@ -473,6 +473,32 @@ function renderNewProducts() {
   displayProductList(newSettings);
 }
 
+// Build the Brands filter from the products each page actually lists,
+// so a brand never appears without at least one matching product.
+function buildBrandFilter(settings) {
+  const list = document.getElementById(`${settings.brandName}-list`);
+  if (!list) return;
+  const brands = [...new Set(
+    products.filter(p => !settings.newOnly || p.isNew).map(p => p.brand)
+  )].sort();
+  list.innerHTML = "";
+  brands.forEach(brand => {
+    const label = document.createElement("label");
+    label.className = "choice-row";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.name = settings.brandName;
+    input.value = brand;
+    const span = document.createElement("span");
+    span.textContent = brand;
+    label.append(input, span);
+    list.appendChild(label);
+  });
+}
+
+if (document.getElementById("shop-product-grid")) buildBrandFilter(shopSettings);
+if (document.getElementById("new-product-grid")) buildBrandFilter(newSettings);
+
 function connectFilters(settings, renderFunction) {
   document.querySelectorAll(`input[name="${settings.categoryName}"]`).forEach(input => {
     input.addEventListener("change", renderFunction);
