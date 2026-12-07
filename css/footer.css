@@ -102,3 +102,11 @@
 
 /* Footer wordmark: lifted so more of it shows, fading into the black */
 .site-footer .footer-wordmark{height:.86em!important;line-height:.95!important;margin-top:-.04em!important;color:transparent!important;background:linear-gradient(180deg,#fff 0%,#fff 38%,rgba(255,255,255,.55) 62%,rgba(255,255,255,0) 96%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+
+/* Newsletter heading + subline: cursive accent font, same size; no purple */
+.newsletter-copy h2,.newsletter-copy p{font-family:'Instrument Serif',Georgia,serif!important;font-style:italic;font-weight:400;font-size:clamp(28px,3.2vw,42px);line-height:1.1;letter-spacing:0}
+.newsletter-copy h2{color:#fff}
+.newsletter-copy p{color:#c9c9c9;margin-top:8px}
+.newsletter-copy p .accent{font:inherit;color:inherit;letter-spacing:inherit}
+/* Wordmark pushed further down (fade kept) */
+.site-footer .footer-wordmark{margin-top:.07em!important}
