@@ -2570,7 +2570,6 @@ body{padding-top:84px}
 .product-card .product-image:hover img { transform: scale(1.03); }
 .product-card:hover .product-image img { transform: scale(1.03); }
 .product-go { position: absolute; right: 14px; bottom: 14px; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #111; box-shadow: 0 6px 16px rgba(0,0,0,.14); opacity: 0; transform: scale(.8); transition: opacity .2s ease-out, transform .2s ease-out; pointer-events: none; }
-.product-go svg { width: 20px; height: 20px; transition: transform .2s ease-out; }
+.product-go svg { display: block; width: 20px; height: 20px; }
 .product-card:hover .product-go { opacity: 1; transform: scale(1); }
-.product-card:hover .product-go svg { transform: translate(3px,-3px); }
 @media (prefers-reduced-motion: reduce) { .product-card, .product-card * { transition-duration: .01s !important; } }
