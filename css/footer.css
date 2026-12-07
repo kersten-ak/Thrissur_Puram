@@ -110,3 +110,5 @@
 .newsletter-copy p .accent{font:inherit;color:inherit;letter-spacing:inherit}
 /* Wordmark pushed further down (fade kept) */
 .site-footer .footer-wordmark{margin-top:.07em!important}
+/* Wordmark: only the top half of its height shows (rest cut off by page end), fade within that half */
+.site-footer .footer-wordmark{margin-top:-.16em!important;height:.565em!important;line-height:.95!important;background:linear-gradient(180deg,#fff 0%,#fff 51%,rgba(255,255,255,.55) 72%,rgba(255,255,255,0) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;overflow:hidden!important}
