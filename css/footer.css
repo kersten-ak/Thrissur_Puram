@@ -20,7 +20,7 @@
 .site-footer .footer-bottom{padding:17px 0;display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.15);color:#928a9d;font-size:11px}
 .site-footer .footer-bottom p{margin:0}
 .site-footer .footer-bottom span{color:var(--purple)}
-.footer-wordmark{margin:0 -8%;padding:0 0 4px;text-align:center;font:800 clamp(64px,19vw,300px)/.85 'Inter','Space Grotesk',sans-serif;letter-spacing:-.04em;user-select:none;pointer-events:none;color:transparent;background:linear-gradient(180deg,#fff 0%,#fff 40%,rgba(255,255,255,0) 92%);-webkit-background-clip:text;background-clip:text;height:.8em;overflow:hidden}
+.footer-wordmark{margin:0 -8%;padding:0 0 4px;text-align:center;font:800 clamp(75px,22.1vw,349px)/.85 'Inter','Space Grotesk',sans-serif;letter-spacing:-.04em;user-select:none;pointer-events:none;color:transparent;background:linear-gradient(180deg,#fff 0%,#fff 40%,rgba(255,255,255,0) 92%);-webkit-background-clip:text;background-clip:text;height:.8em;overflow:hidden}
 @media(max-width:800px){.site-footer .footer-main{grid-template-columns:1fr 1fr}.site-footer .footer-contact{grid-column:1/-1}}
 @media(max-width:520px){.site-footer{padding:40px 6% 0}.site-footer .footer-bottom{flex-direction:column}}
 /* nav link underline draw */
