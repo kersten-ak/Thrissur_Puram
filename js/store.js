@@ -202,10 +202,31 @@ let cartItems = [];
 try { cartItems = JSON.parse(localStorage.getItem("nexoraCart") || "[]"); } catch (e) { cartItems = []; }
 let wishlistItems = [];
 try { wishlistItems = JSON.parse(localStorage.getItem("nexoraWish") || "[]"); } catch (e) { wishlistItems = []; }
-const saveCart = () => { try { localStorage.setItem("nexoraCart", JSON.stringify(cartItems)); } catch (e) {} setBadge(true); };
+const saveCart = () => { try { localStorage.setItem("nexoraCart", JSON.stringify(cartItems)); } catch (e) {} setBadge(true); window.dispatchEvent(new Event("cartchange")); };
 const saveWish = () => { try { localStorage.setItem("nexoraWish", JSON.stringify(wishlistItems)); } catch (e) {} };
-function setBadge(animate){ const n = cartItems.reduce((s,i)=>s+i.quantity,0); const el = document.getElementById("cart-count"); if (el){ const was = el.dataset.n; el.textContent = n; el.dataset.n = n; el.classList.remove("badge-fade"); if (animate === true && n > 0 && (!was || was === "0")){ void el.offsetWidth; el.classList.add("badge-fade"); } } }
+function setBadge(animate){
+  const n = cartItems.reduce((s,i)=>s+i.quantity,0);
+  const el = document.getElementById("cart-count");
+  if (!el) return;
+  const was = Number(el.dataset.n || 0);
+  el.textContent = n; el.dataset.n = n;
+  // Fade in only on the empty -> first-item transition. Never strip the class
+  // on redundant calls in the same tick (that cancelled the animation before).
+  if (animate === true && n > 0 && was === 0){
+    el.classList.remove("badge-fade"); void el.offsetWidth; el.classList.add("badge-fade");
+    el.addEventListener("animationend", () => el.classList.remove("badge-fade"), { once: true });
+  }
+}
 
+
+function cartQty(name){ const it = cartItems.find(c => c.name === name); return it ? it.quantity : 0; }
+function changeQty(name, delta){
+  const i = cartItems.findIndex(c => c.name === name);
+  if (i < 0) return;
+  cartItems[i].quantity += delta;
+  if (cartItems[i].quantity <= 0) cartItems.splice(i, 1);
+  saveCart(); updateCartPage();
+}
 
 const money = value =>
   "₹" + Number(value).toLocaleString("en-IN");
@@ -344,30 +365,44 @@ function createProductCard(product) {
 
   priceStack.append(price, oldPrice);
 
+  const ctl = document.createElement("div");
+  ctl.className = "cart-ctl";
+
   const addButton = document.createElement("button");
   addButton.className = "add-cart-btn";
-  addButton.setAttribute("aria-label", "Add to cart");
-  const setAdd = done => {
-    addButton.innerHTML = (done ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-plus"></i>') + '<span class="add-cart-label">' + (done ? 'Added' : 'Add') + '</span>';
-  };
-  setAdd(false);
   addButton.type = "button";
+  addButton.setAttribute("aria-label", "Add to cart");
+  addButton.innerHTML = '<i class="fa-solid fa-plus"></i><span class="add-cart-label">Add</span>';
 
-  addButton.addEventListener("click", () => {
-    addToCart(product);
+  const stepper = document.createElement("div");
+  stepper.className = "qty-stepper";
+  stepper.setAttribute("role", "group");
+  stepper.setAttribute("aria-label", "Quantity in cart");
+  stepper.innerHTML =
+    '<button type="button" class="qs-btn qs-minus" aria-label="Decrease quantity">−</button>' +
+    '<span class="qs-count" aria-live="polite">1</span>' +
+    '<button type="button" class="qs-btn qs-plus" aria-label="Increase quantity">+</button>';
+  const countEl = stepper.querySelector(".qs-count");
 
-    addButton.classList.add("added");
-    setAdd(true);
-    addButton.setAttribute("aria-label", "Added to cart");
+  const syncCtl = () => {
+    const q = cartQty(product.name);
+    const on = q > 0;
+    if (on) countEl.textContent = q;
+    ctl.classList.toggle("in-cart", on);
+    stepper.setAttribute("aria-hidden", on ? "false" : "true");
+    stepper.querySelectorAll("button").forEach(b => { b.tabIndex = on ? 0 : -1; });
+    addButton.tabIndex = on ? -1 : 0;
+  };
+  syncCtl();
+  window.addEventListener("cartchange", syncCtl);
 
-    window.setTimeout(() => {
-      addButton.classList.remove("added");
-      setAdd(false);
-      addButton.setAttribute("aria-label", "Add to cart");
-    }, 1300);
-  });
+  addButton.addEventListener("click", () => { addToCart(product); });
+  stepper.querySelector(".qs-plus").addEventListener("click", () => { addToCart(product); });
+  stepper.querySelector(".qs-minus").addEventListener("click", () => { changeQty(product.name, -1); });
 
-  bottom.append(priceStack, addButton);
+  ctl.append(addButton, stepper);
+  const addBtnFinal = ctl;
+  bottom.append(priceStack, addBtnFinal);
   info.append(meta, title, bottom);
   card.append(imageArea, info);
 

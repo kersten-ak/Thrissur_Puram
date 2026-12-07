@@ -48,5 +48,5 @@
 .brand-logo:hover .logo__box::before { transform: translateY(0); }
 .brand-logo:hover .logo__box { color: #fff; }
 
-.badge.badge-fade{animation:badgeFade .35s ease-out}
-@keyframes badgeFade{from{opacity:0}to{opacity:1}}
+.badge.badge-fade{animation:badgeFade .6s ease-out both}
+@keyframes badgeFade{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
