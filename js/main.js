@@ -408,12 +408,7 @@
 
   var coupon = $('coupon'), cTimer;
   coupon.addEventListener('click', function () {
-    function done() {
-      coupon.classList.add('is-copied');
-      $('couponCode').textContent = 'Copied'; $('icCopy').hidden = true; $('icCheck').hidden = false;
-      clearTimeout(cTimer);
-      cTimer = setTimeout(function () { coupon.classList.remove('is-copied'); $('couponCode').textContent = 'NEXORA10'; $('icCopy').hidden = false; $('icCheck').hidden = true; }, 2000);
-    }
+    function done() {}
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('NEXORA10').then(done, done); else done();
   });
 
