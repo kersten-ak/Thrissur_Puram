@@ -229,7 +229,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .tile__icon svg { width: 28px; height: 28px; }
 .tile__go { position: absolute; right: 28px; bottom: 28px; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 32px; background: #fff; opacity: 0; transform: scale(0.8);
   transition: opacity 0.2s ease-out, transform 0.2s ease-out; }
-.tile__go svg { width: 26px; height: 26px; transition: transform 0.2s ease-out; }
+.tile__go svg { display: block; width: 26px; height: 26px; }
 .tile__label { position: absolute; left: 32px; bottom: 32px; display: flex; flex-direction: column; gap: 6px; font-weight: 500; }
 .tile__count { font-size: 18px; color: rgba(255, 255, 255, 0.85); }
 .tile__num { position: absolute; right: 32px; top: 36px; font-weight: 500; font-size: 14px; letter-spacing: 3px; line-height: 1; color: rgba(255, 255, 255, 0.85); }
@@ -237,7 +237,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .tile:hover .tile__img { transform: scale(1.03); }
 .tile:hover .tile__shade::after { opacity: 1; }
 .tile:hover .tile__go { opacity: 1; transform: scale(1); }
-.tile:hover .tile__go svg { transform: translate(4px, -4px); }
 .tile:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
 
 .edit .zoomwrap { padding: 160px 25px 200px 34px; display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 24px; }
