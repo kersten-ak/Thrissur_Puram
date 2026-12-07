@@ -47,3 +47,6 @@
 .logo__box::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--purple); transform: translateY(101%); transition: transform .35s cubic-bezier(.22,1,.36,1); }
 .brand-logo:hover .logo__box::before { transform: translateY(0); }
 .brand-logo:hover .logo__box { color: #fff; }
+
+.badge.badge-fade{animation:badgeFade .35s ease-out}
+@keyframes badgeFade{from{opacity:0}to{opacity:1}}
