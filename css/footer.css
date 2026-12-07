@@ -99,3 +99,6 @@
 
 /* Outlined end-of-page wordmark (moved from the reviews section) */
 .site-footer .footer-wordmark{width:100vw;max-width:100vw;margin:0 0 0 calc(50% - 50vw);padding:0;font:700 31vw/1 'Inter','Space Grotesk',sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;color:#fff!important;background:none!important;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-stroke:0;height:.62em;overflow:hidden;text-align:center!important;white-space:nowrap}
+
+/* Footer wordmark: lifted so more of it shows, fading into the black */
+.site-footer .footer-wordmark{height:.86em!important;line-height:.95!important;margin-top:-.04em!important;color:transparent!important;background:linear-gradient(180deg,#fff 0%,#fff 38%,rgba(255,255,255,.55) 62%,rgba(255,255,255,0) 96%)!important;-webkit-background-clip:text!important;background-clip:text!important}
