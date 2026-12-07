@@ -26,7 +26,7 @@
     plug: '<path d="M9 2.5v5M15 2.5v5M6 7.5h12v3.5a6 6 0 0 1-12 0z M12 17v4.5"/>'
   };
   var icon = function (n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>'; };
-  var N = CATS.length, DURATION = 6000, R = 596;
+  var N = CATS.length, DURATION = 6000, R = 717;
 
   /* ---------------- Scale ---------------- */
   function setScale() {
@@ -74,7 +74,7 @@
         strip.className = 'strip' + (k === 0 ? ' k0' : k === 5 ? ' k5' : '');
         var face = document.createElement('div');
         face.className = 'face';
-        face.style.left = (-k * 83.333) + 'px';
+        face.style.left = (-k * 100) + 'px';
         face.style.setProperty('--t', c.tint);
         var photo = document.createElement('div');
         photo.className = 'face__photo';
@@ -131,6 +131,10 @@
     if (withLabel) lbName.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: 500, easing: 'ease-out', fill: 'backwards' });
   }
 
+  /* platform spins the opposite way to the cards, same centre, same duration/easing */
+  var floorSpin = document.querySelector('.floor__spin');
+  function spinFloor() { if (floorSpin) floorSpin.style.transform = 'rotateX(81.4deg) rotateZ(' + (angle) + 'deg)'; }
+
   function go(i, user) {
     i = (i + N) % N;
     if (i === idx && user) { elapsed = 0; return; }
@@ -140,6 +144,7 @@
     if (delta > N / 2) delta -= N;
     angle -= delta * 60;
     rings.forEach(function (r) { r.style.transform = 'translateZ(-' + R + 'px) rotateY(' + angle + 'deg)'; });
+    spinFloor();
     setDepth(i);
     root.style.setProperty('--accent', CATS[i].color);
     navItems.forEach(function (b, k) { b.classList.toggle('is-active', k === i); fills[k].style.transform = 'scaleX(0)'; });
@@ -191,13 +196,7 @@
   function frame(now) {
     var dt = Math.min(now - last, 100); last = now;
     if (heroVisible) {
-      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08; lc += (lt - lc) * 0.08;
-      if (!reduce) {
-        var tf = 'rotateX(' + (-cy * 5).toFixed(3) + 'deg) rotateY(' + (cx * 8).toFixed(3) + 'deg)';
-        for (var q = 0; q < tilts.length; q++) tilts[q].style.transform = tf;
-        scene.style.setProperty('--lift', lc.toFixed(3));
-      }
-      if (!document.hidden) {
+            if (!document.hidden) {
         elapsed += dt;
         if (elapsed >= DURATION) go(idx + 1);
         fills[idx].style.transform = 'scaleX(' + Math.min(elapsed / DURATION, 1).toFixed(4) + ')';
@@ -498,7 +497,7 @@
   /* ---------------- Go ---------------- */
   navItems[0].classList.add('is-active');
   ring0();
-  function ring0() { rings.forEach(function (r) { r.style.transform = 'translateZ(-' + R + 'px) rotateY(0deg)'; }); setDepth(0); }
+  function ring0() { rings.forEach(function (r) { r.style.transform = 'translateZ(-' + R + 'px) rotateY(0deg)'; }); spinFloor(); setDepth(0); }
   applyText(0); animateIn(false);
   spotLayout(); onScroll();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { spotLayout(); onScroll(); });
