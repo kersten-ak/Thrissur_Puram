@@ -111,4 +111,15 @@
 /* Wordmark pushed further down (fade kept) */
 .site-footer .footer-wordmark{margin-top:.07em!important}
 /* Wordmark: only the top half of its height shows (rest cut off by page end), fade within that half */
-.site-footer .footer-wordmark{margin-top:-.16em!important;height:.565em!important;line-height:.95!important;background:linear-gradient(180deg,#fff 0%,#fff 51%,rgba(255,255,255,.55) 72%,rgba(255,255,255,0) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;overflow:hidden!important}
+.site-footer .footer-wordmark{margin-top:-.16em!important;height:.67em!important;line-height:.95!important;background:linear-gradient(180deg,#fff 0%,#fff 55%,rgba(255,255,255,.55) 76%,rgba(255,255,255,0) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;overflow:hidden!important}
+/* Larger footer text (cursive newsletter headline unchanged) */
+.site-footer .footer-description{font-size:16px!important}
+.site-footer .contact-list p{font-size:16px!important}
+.site-footer .contact-list i{width:18px!important;font-size:16px}
+.site-footer .social-links a{width:40px!important;height:40px!important;font-size:17px!important}
+.site-footer .footer-column h3{font-size:19px!important}
+.site-footer .footer-column a,.site-footer .footer-column a:hover{font-size:16px!important}
+.site-footer .footer-bottom{font-size:15px!important}
+.newsletter input{font-size:14px!important}
+.newsletter form button{font-size:14px!important;padding:0 18px!important}
+.newsletter-entry small{font-size:12px!important}
