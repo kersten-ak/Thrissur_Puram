@@ -301,19 +301,22 @@ function createProductCard(product) {
   const addButton = document.createElement("button");
   addButton.className = "add-cart-btn";
   addButton.setAttribute("aria-label", "Add to cart");
-  addButton.innerHTML = '<i class="fa-solid fa-plus"></i>';
+  const setAdd = done => {
+    addButton.innerHTML = (done ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-solid fa-plus"></i>') + '<span class="add-cart-label">' + (done ? 'Added' : 'Add') + '</span>';
+  };
+  setAdd(false);
   addButton.type = "button";
 
   addButton.addEventListener("click", () => {
     addToCart(product);
 
     addButton.classList.add("added");
-    addButton.innerHTML = '<i class="fa-solid fa-check"></i>';
+    setAdd(true);
     addButton.setAttribute("aria-label", "Added to cart");
 
     window.setTimeout(() => {
       addButton.classList.remove("added");
-      addButton.innerHTML = '<i class="fa-solid fa-plus"></i>';
+      setAdd(false);
       addButton.setAttribute("aria-label", "Add to cart");
     }, 1300);
   });

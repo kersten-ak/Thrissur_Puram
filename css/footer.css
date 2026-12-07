@@ -15,8 +15,8 @@
 .site-footer .footer-column h3{margin:0 0 4px;color:#fff;font:600 14px var(--heading)}
 .site-footer .footer-column a,.site-footer .footer-column a:hover{position:relative;display:inline-block;padding-bottom:2px;color:#b3acbc;font-size:12px;text-decoration:none;transition:color .2s}
 .site-footer .footer-column a:hover{color:#fff}
-.site-footer .footer-column a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--purple);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
-.site-footer .footer-column a:hover::after{transform:scaleX(1)}
+.site-footer .footer-column a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .3s ease}
+.site-footer .footer-column a:hover::after{transform:scaleX(1);transform-origin:left}
 .site-footer .footer-bottom{padding:17px 0;display:flex;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.15);color:#928a9d;font-size:11px}
 .site-footer .footer-bottom p{margin:0}
 .site-footer .footer-bottom span{color:var(--purple)}
@@ -31,7 +31,7 @@
 
 .newsletter {
   min-height: 205px;
-  margin-top: 50px;
+  margin-top: 0;
   padding: 45px 8%;
   display: flex;
   align-items: center;
@@ -98,4 +98,4 @@
 .site-footer .footer-wordmark{font-family:'Inter','Space Grotesk',sans-serif!important;font-weight:800!important;letter-spacing:-.04em!important;line-height:.85!important;text-align:center!important}
 
 /* Outlined end-of-page wordmark (moved from the reviews section) */
-.site-footer .footer-wordmark{width:100vw;max-width:100vw;margin:0 0 0 calc(50% - 50vw);padding:0;font:700 31vw/1 'Inter','Space Grotesk',sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;color:transparent!important;background:none!important;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-stroke:2px rgba(255,255,255,.16);height:.62em;overflow:hidden;text-align:center!important;white-space:nowrap}
+.site-footer .footer-wordmark{width:100vw;max-width:100vw;margin:0 0 0 calc(50% - 50vw);padding:0;font:700 31vw/1 'Inter','Space Grotesk',sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important;color:#fff!important;background:none!important;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-stroke:0;height:.62em;overflow:hidden;text-align:center!important;white-space:nowrap}
