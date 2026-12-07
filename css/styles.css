@@ -163,11 +163,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .catnav__item.is-active .catnav__num { color: rgba(255, 255, 255, 0.9); }
 .catnav__item.is-active .catnav__name { color: #fff; font-weight: 500; }
 
-.scroll-cue { position: absolute; z-index: 3; right: 40px; bottom: 40px; height: 48px; display: flex; flex-direction: row-reverse; align-items: center; gap: 21px; }
+.scroll-cue { position: absolute; z-index: 3; right: 16px; bottom: 16px; height: 48px; display: flex; flex-direction: row-reverse; align-items: center; gap: 21px; }
 .scroll-cue__text { font-weight: 500; font-size: 12px; letter-spacing: 4px; margin-right: -4px; margin-top: 4px; color: rgba(255, 255, 255, 0.6); }
 .scroll-cue__line { position: relative; width: 1px; height: 48px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
-.scroll-cue__line i { position: absolute; left: 0; top: 0; width: 1px; height: 100%; background: #fff; transform-origin: top; animation: scrollcue 2.2s ease-in-out infinite; }
-@keyframes scrollcue { 0% { transform: translateY(0) scaleY(0); } 50% { transform: translateY(0) scaleY(1); } 100% { transform: translateY(100%) scaleY(1); } }
+.scroll-cue__line i { position: absolute; left: 0; top: 0; width: 1px; height: 100%; background: #fff; transform-origin: top; animation: scrollcue 2.6s ease-in-out infinite; }
+@keyframes scrollcue { 0% { transform: translateY(0) scaleY(0); } 40% { transform: translateY(0) scaleY(1); } 56% { transform: translateY(0) scaleY(1); } 100% { transform: translateY(100%) scaleY(1); } }
 
 /* ==========================================================================
    WHITE SECTIONS (1920 design)
@@ -528,7 +528,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .catnav__item { text-align: left; }
   .catnav__track { left: 0; }
   .catnav__num, .catnav__name { left: 0; right: auto; }
-  .scroll-cue { right: 25px; bottom: 40px; }
+  .scroll-cue { right: 12px; bottom: 16px; }
 }
 .spot__intro { z-index: 3; }
 .spot__intro h2 { font-size: 64px; line-height: 70px; white-space: nowrap; }
