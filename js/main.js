@@ -88,7 +88,7 @@
     });
     ring.appendChild(frag);
   });
-  var DEPTH = [1, 0.72, 0.5, 0.4];
+  var DEPTH = [1, 0.92, 0.84, 0.76];
   function setDepth(idx) {
     faces.forEach(function (ringFaces) {
       ringFaces.forEach(function (arr, ci) {
@@ -230,14 +230,14 @@
     }
     function mk(top) {
       var r = 1 + Math.random() * 3;
-      return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r: r, v: 12 + (r / 4) * 28, a: 0.2 + Math.random() * 0.6,
+      return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r: r, v: 12 + (r / 4) * 28, a: 0.6 + Math.random() * 0.4,
         amp: 10 + Math.random() * 14, per: 6 + Math.random() * 6, ph: Math.random() * 6.28, t: 0, b: r > 2.6 };
     }
     function draw(dt) {
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < ps.length; i++) {
-        var p = ps[i]; p.t += dt; p.y += p.v * dt;
-        if (p.y > H + 10) { ps[i] = p = mk(true); p.x = Math.random() * W; }
+        var p = ps[i]; p.t += dt; p.y -= p.v * dt; p.x += p.v * 0.6 * dt;
+        if (p.y < -10 || p.x > W + 10) { ps[i] = p = mk(true); if (Math.random() < 0.5) { p.x = -10; p.y = Math.random() * H; } else { p.x = Math.random() * W; p.y = H + 10; } }
         var x = p.x + Math.sin(p.t * 6.283 / p.per + p.ph) * p.amp;
         ctx.globalAlpha = p.a;
         ctx.fillStyle = '#fff';
