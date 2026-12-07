@@ -215,8 +215,8 @@ a {
 }
 
 .category-icon {
-  width: 29px;
-  height: 29px;
+  width: 38px;
+  height: 38px;
   flex: 0 0 29px;
   border-radius: 8px;
   display: grid;
@@ -585,7 +585,7 @@ a {
 /* SHOP AND NEW IN */
 
 .shop-section {
-  padding: 72px 5.5% 85px;
+  padding: 72px 28px 85px;
   background: #fff;
   color: var(--ink);
 }
@@ -631,15 +631,15 @@ a {
 
 .shop-layout {
   display: grid;
-  grid-template-columns: 215px minmax(0,1fr);
-  gap: 18px;
+  grid-template-columns: 300px minmax(0,1fr);
+  gap: 28px;
   align-items: start;
 }
 
 .filter-sidebar {
-  padding: 17px;
+  padding: 24px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
   background: #fff;
 }
 
@@ -652,13 +652,13 @@ a {
 }
 
 .filter-title h3 {
-  font: 600 15px var(--heading);
+  font: 600 22px var(--heading);
 }
 
 .filter-title h3 i {
-  margin-right: 7px;
+  margin-right: 9px;
   color: var(--purple);
-  font-size: 12px;
+  font-size: 17px;
 }
 
 .filter-title button {
@@ -668,7 +668,7 @@ a {
   border-radius: 7px;
   background: #fff;
   color: var(--purple);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .filter-title button:hover {
@@ -677,14 +677,14 @@ a {
 }
 
 .filter-group {
-  padding: 15px 0;
+  padding: 22px 0;
   border-bottom: 1px solid #f0edf3;
 }
 
 .filter-group h4 {
-  margin-bottom: 11px;
+  margin-bottom: 15px;
   color: #302b37;
-  font-size: 10px;
+  font-size: 15px;
 }
 
 .filter-group h4 small {
@@ -695,15 +695,15 @@ a {
 .choice-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .choice-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 11px;
   color: #77717f;
-  font-size: 10px;
+  font-size: 15px;
   cursor: pointer;
 }
 
@@ -711,8 +711,8 @@ a {
   appearance: none;
   -webkit-appearance: none;
   flex: none;
-  width: 13px;
-  height: 13px;
+  width: 19px;
+  height: 19px;
   margin: 0;
   border-radius: 50%;
   border: 1.5px solid #b9b3c2;
@@ -724,9 +724,9 @@ a {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 7px;
-  height: 7px;
-  margin: -3.5px 0 0 -3.5px;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
   border-radius: 50%;
   background: var(--purple);
   transform: scale(0);
@@ -738,7 +738,7 @@ a {
 .pill-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 9px;
 }
 
 .filter-pill {
@@ -753,11 +753,11 @@ a {
 
 .filter-pill span {
   display: inline-flex;
-  padding: 7px 10px;
+  padding: 10px 15px;
   border: 1px solid #e8e3ed;
   border-radius: 25px;
   color: #77717f;
-  font-size: 9px;
+  font-size: 14px;
   transition: .18s;
 }
 
@@ -770,25 +770,25 @@ a {
 .price-inputs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 7px;
+  gap: 10px;
 }
 
 .price-inputs label {
   color: #918b97;
-  font-size: 8px;
+  font-size: 13px;
 }
 
 .price-inputs input {
   width: 100%;
   min-width: 0;
-  margin-top: 5px;
-  padding: 9px 7px;
+  margin-top: 7px;
+  padding: 12px 10px;
   border: 1px solid #e6e1eb;
   border-radius: 6px;
   outline: 0;
   color: #25212b;
   background: #fff;
-  font-size: 10px;
+  font-size: 15px;
 }
 
 .price-inputs input:focus {
@@ -799,7 +799,7 @@ a {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 10px;
 }
 
 .rating-pill {
@@ -814,11 +814,11 @@ a {
 
 .rating-pill span {
   display: inline-flex;
-  padding: 7px 11px;
+  padding: 10px 16px;
   border: 1px solid #e7e1eb;
   border-radius: 25px;
   color: #77717f;
-  font-size: 9px;
+  font-size: 14px;
 }
 
 .rating-pill input:checked + span {
@@ -829,13 +829,13 @@ a {
 
 .apply-filter-btn {
   width: 100%;
-  margin-top: 15px;
-  padding: 11px;
+  margin-top: 22px;
+  padding: 15px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 9px;
   background: var(--purple);
   color: #fff;
-  font-size: 10px;
+  font-size: 15px;
   font-weight: 700;
 }
 
