@@ -84,6 +84,7 @@
         slot.appendChild(strip);
         frag.appendChild(slot);
         faces[ri][ci].push(face);
+        if (ri === 1) face.addEventListener('click', function () { var d = ((ci - idx) % N + N) % N; if (d === 1 || d === N - 1) go(ci, true); });
       }
     });
     ring.appendChild(frag);
@@ -93,7 +94,7 @@
     faces.forEach(function (ringFaces) {
       ringFaces.forEach(function (arr, ci) {
         var d = ((ci - idx) % N + N) % N; if (d > 3) d = N - d;
-        arr.forEach(function (f) { f.style.opacity = DEPTH[d]; f.classList.toggle('is-front', ci === idx); });
+        arr.forEach(function (f) { f.style.opacity = DEPTH[d]; f.classList.toggle('is-front', ci === idx); f.classList.toggle('is-side', d === 1); });
       });
     });
   }

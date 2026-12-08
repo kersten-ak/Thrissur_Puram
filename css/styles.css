@@ -119,6 +119,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   box-shadow: 0 0 10px 1px color-mix(in srgb, var(--t) 70%, transparent), 0 0 3px 1px color-mix(in srgb, var(--t) 80%, transparent);
   transition: opacity 1.2s ease;
 }
+.refl, .refl * { pointer-events: none; }
+.face.is-side { pointer-events: auto; cursor: pointer; }
 .face__photo { position: absolute; inset: 0; background: #15151a var(--img) center / cover no-repeat; }
 /* light sheen: thin soft 45deg streak sweeping right to left, clipped to the card */
 .face::after {
