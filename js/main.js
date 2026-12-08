@@ -177,6 +177,20 @@
     lt = y > 705 ? 1 : 0;
   });
   hero.addEventListener('mouseleave', function () { tx = 0; ty = 0; lt = 0; });
+  var TILT_MAX = 10, noTilt = window.matchMedia('(prefers-reduced-motion: reduce)'), fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var ex = 0, ey = 0;
+  function applyTilt() {
+    var on = wide.matches && fine.matches && !noTilt.matches;
+    ex += ((on ? tx : 0) - ex) * 0.08; ey += ((on ? ty : 0) - ey) * 0.08;
+    if (Math.abs(ex) < 0.0005 && Math.abs(ey) < 0.0005) ex = ey = 0;
+    var ry = ex * TILT_MAX, rx = ey * TILT_MAX;
+    tilts.forEach(function (t) {
+      var disc = t.getAttribute('data-tilt') === 'disc';
+      // carousel: side nearest the cursor dips away; disc: side nearest the cursor lifts toward the viewer
+      var k = disc ? -1 : 1;
+      t.style.transform = ex || ey ? 'rotateX(' + (-k * rx).toFixed(3) + 'deg) rotateY(' + (k * ry).toFixed(3) + 'deg)' : '';
+    });
+  }
 
   function magnetic(el) {
     el.addEventListener('mousemove', function (e) {
@@ -195,6 +209,7 @@
   var last = performance.now();
   function frame(now) {
     var dt = Math.min(now - last, 100); last = now;
+    applyTilt();
     if (heroVisible) {
             if (!document.hidden) {
         elapsed += dt;

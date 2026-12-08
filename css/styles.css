@@ -88,7 +88,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .persp { perspective: 3150px; perspective-origin: 830px 420px; }
 .refl { transform-origin: 0 838px; transform: scaleY(-1); opacity: 0.32;
   -webkit-mask-image: linear-gradient(to top, #000 130px, transparent 470px); mask-image: linear-gradient(to top, #000 130px, transparent 470px); }
-.tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 830px 420px; will-change: transform; }
+.tilt { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+/* pivots sit on each object's own centre (ring axis x=830, z=-668) so the tilt never shifts them */
+.tilt--disc { transform-origin: 830px 838px -668px; }
+.tilt--ring { transform-origin: 830px 458px -668px; }
 
 /* ---- Cylinder: 6 cards x 12 curved strips around ONE vertical axis (x=830).
    R = 668px, strip = 4deg (chord 46.6px), card = 12 strips = 48deg = 559px wide; 12deg gap between cards. ---- */
