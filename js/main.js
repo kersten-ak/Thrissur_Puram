@@ -69,7 +69,7 @@
       for (var k = 0; k < STRIPS; k++) {
         var slot = document.createElement('div');
         slot.className = 'slot';
-        slot.style.transform = 'rotateY(' + (-ci * 60 - (STRIPS - 1) * STEP / 2 + k * STEP) + 'deg)';
+        slot.style.transform = 'rotateY(' + (ci * 60 - (STRIPS - 1) * STEP / 2 + k * STEP) + 'deg)';
         var strip = document.createElement('div');
         strip.className = 'strip' + (k === 0 ? ' k0' : k === STRIPS - 1 ? ' k11' : '');
         var face = document.createElement('div');
@@ -134,7 +134,18 @@
 
   /* platform shares the cylinder's centre and turns the opposite way (same duration/easing) */
   var platform = $('platform');
-  function spinFloor() { if (platform) platform.style.transform = 'translateZ(-' + R + 'px) rotateY(' + (-angle) + 'deg)'; }
+  var shown = 0; // angle currently drawn; eases toward `angle` every frame (JS-driven, so rapid clicks retarget smoothly)
+  function spinFloor() {
+    var t = 'translateZ(-' + R + 'px) rotateY(' + shown.toFixed(3) + 'deg)';
+    rings.forEach(function (r) { r.style.transform = t; });
+    if (platform) platform.style.transform = 'translateZ(-' + R + 'px) rotateY(' + (-shown).toFixed(3) + 'deg)';
+  }
+  function easeAngle(dt) {
+    var diff = angle - shown;
+    if (diff === 0) return;
+    shown = Math.abs(diff) < 0.01 ? angle : shown + diff * (1 - Math.exp(-dt / 280));
+    spinFloor();
+  }
 
   function go(i, user) {
     i = (i + N) % N;
@@ -143,9 +154,7 @@
     idx = i; elapsed = 0;
     var delta = ((i - prev) % N + N) % N;
     if (delta > N / 2) delta -= N;
-    angle += delta * 60;
-    rings.forEach(function (r) { r.style.transform = 'translateZ(-' + R + 'px) rotateY(' + angle + 'deg)'; });
-    spinFloor();
+    angle -= delta * 60; // next category: front card exits left, new card enters from the right
     setDepth(i);
     root.style.setProperty('--accent', CATS[i].color);
     navItems.forEach(function (b, k) { b.classList.toggle('is-active', k === i); fills[k].style.transform = 'scaleX(0)'; });
@@ -211,6 +220,7 @@
   function frame(now) {
     var dt = Math.min(now - last, 100); last = now;
     applyTilt();
+    easeAngle(dt);
     if (heroVisible) {
             if (!document.hidden) {
         elapsed += dt;
