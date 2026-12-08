@@ -392,10 +392,14 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 }
 @media (max-width: 1100px) {
   .mainnav { display: none; }
-  .why__intro { flex-direction: column; gap: 56px; }
-  .why__left { width: auto; padding: 0; }
-  .statement { width: 100%; }
-  .stats { margin-left: 0; }
+  .why__content { padding-right: 24px; }
+  .why__left { width: 230px; padding-top: 14px; }
+  .statement { font-size: clamp(36px, 5.4vw, 56px); line-height: 1.2; letter-spacing: -1.5px; }
+  .stats { margin: 80px 0 0 230px; grid-template-columns: repeat(4, auto); justify-content: start; height: auto; }
+  .stat { padding: 36px 36px 40px 28px; }
+  .stat:first-child { padding-left: 4px; }
+  .stat b { font-size: clamp(56px, 8vw, 84px); letter-spacing: -3px; }
+  .stat span { font-size: 18px; }
 }
 
 @media (max-width: 899px) {
@@ -435,14 +439,16 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .marquees { margin-top: 48px; }
   .marquee__item { font-size: 30px; letter-spacing: -1px; }
   .why__content { padding: 56px 20px 72px; }
-  .why__intro { gap: 28px; }
+  .why__intro { flex-direction: column; gap: 28px; }
+  .why__left { width: auto; padding: 0; }
+  .statement { margin-left: 28px; }
   .eyebrow span { font-size: 13px; letter-spacing: 2.6px; }
   .statement { font-size: clamp(30px, 8.6vw, 48px); line-height: 1.2; letter-spacing: -1px; }
-  .stats { grid-template-columns: repeat(2, 1fr); margin: 56px 0 0; height: auto; }
+  .stats { grid-template-columns: repeat(2, 1fr); justify-content: stretch; margin: 56px 0 0 28px; height: auto; }
   .stat { padding: 32px 0 36px 24px; gap: 8px; }
   .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .stat b { font-size: clamp(52px, 15vw, 88px); letter-spacing: -3px; }
+  .stat b { font-size: clamp(46px, 13vw, 88px); letter-spacing: -3px; }
   .stat span { font-size: 15px; white-space: normal; }
 
   .depts__title h2, .edit__head h2 { font-size: clamp(36px, 10.5vw, 56px); line-height: 1.08; white-space: normal; }
