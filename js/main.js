@@ -26,7 +26,7 @@
     plug: '<path d="M9 2.5v5M15 2.5v5M6 7.5h12v3.5a6 6 0 0 1-12 0z M12 17v4.5"/>'
   };
   var icon = function (n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>'; };
-  var N = CATS.length, DURATION = 6000, R = 668, STRIPS = 12, STEP = 4, CHORD = 46.6;
+  var N = CATS.length, DURATION = 6000, R = 470, STRIPS = 10, STEP = 3.6, CHORD = 29.53;
 
   /* ---------------- Scale ---------------- */
   function setScale() {
@@ -88,7 +88,7 @@
     });
     ring.appendChild(frag);
   });
-  var DEPTH = [1, 0.92, 0.84, 0.76];
+  var DEPTH = [1, 0.9, 0.62, 0.45];
   function setDepth(idx) {
     faces.forEach(function (ringFaces) {
       ringFaces.forEach(function (arr, ci) {
