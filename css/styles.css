@@ -96,7 +96,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 /* ---- Cylinder: 6 cards x 12 curved strips around ONE vertical axis (x=830).
    R = 668px, strip = 4deg (chord 46.6px), card = 12 strips = 48deg = 559px wide; 12deg gap between cards. ---- */
 .ring { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 830px 50%; transform: translateZ(-668px);
-  transition: transform 1.2s cubic-bezier(0.22, 0.8, 0.2, 1); will-change: transform; }
+  will-change: transform; }
 .slot { position: absolute; left: 806.7px; top: 78px; width: 46.6px; height: 760px; transform-style: preserve-3d; }
 .strip { position: absolute; left: 0; top: 0; width: 47.2px; height: 760px; transform: translateZ(668px); backface-visibility: hidden; -webkit-backface-visibility: hidden; clip-path: inset(-16px 0 -16px 0); }
 .strip.k0 { clip-path: inset(-16px 0 -16px -16px); }
@@ -105,7 +105,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 /* ---- Platform: a real 3D disc in the same space as the cylinder (same centre), so perspective and depth are exact.
    Cards stand inside it (radius 668 < disc radius 735) and it spins the opposite way. ---- */
 .platform { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 830px 50%; transform: translateZ(-668px);
-  transition: transform 1.2s cubic-bezier(0.22, 0.8, 0.2, 1); will-change: transform; pointer-events: none; }
+  will-change: transform; pointer-events: none; }
 .platform__disc { position: absolute; left: 380px; top: 388px; width: 900px; height: 900px; border-radius: 50%; transform: translateY(0) rotateX(90deg); transform-origin: 50% 50%;
   border: 6px solid var(--accent);
   background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 6%, transparent) 0%, color-mix(in srgb, var(--accent) 38%, transparent) 62%, color-mix(in srgb, var(--accent) 72%, transparent) 100%);
