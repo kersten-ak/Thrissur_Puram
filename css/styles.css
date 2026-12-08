@@ -103,7 +103,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
    Cards stand inside it (radius 668 < disc radius 735) and it spins the opposite way. ---- */
 .platform { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 830px 50%; transform: translateZ(-668px);
   transition: transform 1.2s cubic-bezier(0.22, 0.8, 0.2, 1); will-change: transform; pointer-events: none; }
-.platform__disc { position: absolute; left: 230px; top: 238px; width: 1200px; height: 1200px; border-radius: 50%; transform: translateY(0) rotateX(90deg); transform-origin: 50% 50%;
+.platform__disc { position: absolute; left: 380px; top: 388px; width: 900px; height: 900px; border-radius: 50%; transform: translateY(0) rotateX(90deg); transform-origin: 50% 50%;
   border: 6px solid var(--accent);
   background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 6%, transparent) 0%, color-mix(in srgb, var(--accent) 38%, transparent) 62%, color-mix(in srgb, var(--accent) 72%, transparent) 100%);
   box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 60%, transparent), inset 0 0 70px var(--accent); }
